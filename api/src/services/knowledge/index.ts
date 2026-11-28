@@ -175,7 +175,7 @@ function ftsQuery(query: string): string {
 			phrase
 				.replace(/"/g, "")
 				.normalize("NFKD")
-				.replace(/[̀-ͯ]/g, "")
+				.replace(/[\u0300-\u036f]/g, "")
 				.replace(/[^\p{L}\p{N}\s]/gu, " ")
 				.trim(),
 		)
