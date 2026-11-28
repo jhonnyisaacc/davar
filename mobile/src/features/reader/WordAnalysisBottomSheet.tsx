@@ -508,8 +508,9 @@ const createStyles = (
     },
     toggleContainer: {
       flexDirection: "row",
+      alignSelf: "center",
       backgroundColor: colors.background,
-      borderRadius: 4,
+      borderRadius: 999,
       padding: 2,
       marginBottom: spacing[6],
       borderWidth: 1,
@@ -517,10 +518,9 @@ const createStyles = (
       gap: 2,
     },
     toggleButton: {
-      flex: 1,
-      paddingVertical: spacing[1] + 2,
-      paddingHorizontal: spacing[2],
-      borderRadius: 4,
+      paddingVertical: spacing[1],
+      paddingHorizontal: spacing[3],
+      borderRadius: 999,
       alignItems: "center",
     },
     toggleButtonActive: {
@@ -528,7 +528,7 @@ const createStyles = (
     },
     toggleText: {
       fontFamily: typography.families.latinUI,
-      fontSize: typography.sizes.caption,
+      fontSize: typography.sizes.caption - 1,
       color: colors.textSecondary,
       fontWeight: "600",
       textTransform: "uppercase",
@@ -543,9 +543,9 @@ const createStyles = (
       marginBottom: spacing[6],
     },
     secondaryToggleButton: {
-      paddingVertical: spacing[1] + 2,
+      paddingVertical: spacing[1],
       paddingHorizontal: spacing[3],
-      borderRadius: 4,
+      borderRadius: 999,
       borderWidth: 1,
       borderColor: colors.border,
       backgroundColor: colors.background,
@@ -556,7 +556,7 @@ const createStyles = (
     },
     secondaryToggleText: {
       fontFamily: typography.families.latinUI,
-      fontSize: typography.sizes.caption,
+      fontSize: typography.sizes.caption - 1,
       color: colors.textSecondary,
       fontWeight: "600",
       textTransform: "uppercase",
