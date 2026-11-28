@@ -324,3 +324,45 @@ export const rateLimits = pgTable(
 	},
 	(table) => [index("rate_limits_expires_at_idx").on(table.expiresAt)],
 );
+
+export const knowledgeCorpora = pgTable(
+	"knowledge_corpora",
+	{
+		id: uuid("id").primaryKey().defaultRandom(),
+		digest: text("digest").notNull().unique(),
+		revision: text("revision").notNull(),
+		state: text("state").$type<"staged" | "active" | "retired">().notNull(),
+		articles: integer("articles").notNull(),
+		transcripts: integer("transcripts").notNull(),
+		createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+		activatedAt: timestamp("activated_at", { withTimezone: true }),
+	},
+	(table) => [
+		uniqueIndex("knowledge_corpora_one_active_idx").on(table.state).where(sql`state = 'active'`),
+		check("knowledge_corpora_state_check", sql`${table.state} IN ('staged', 'active', 'retired')`),
+	],
+);
+
+export const knowledgeDocuments = pgTable(
+	"knowledge_documents",
+	{
+		corpusId: uuid("corpus_id")
+			.notNull()
+			.references(() => knowledgeCorpora.id, { onDelete: "cascade" }),
+		sourceId: text("source_id").notNull(),
+		kind: text("kind").$type<"article" | "transcript">().notNull(),
+		path: text("path").notNull(),
+		title: text("title").notNull(),
+		url: text("url").notNull(),
+		channel: text("channel"),
+		tags: jsonb("tags").$type<string[]>().notNull().default([]),
+		references: jsonb("references").$type<string[]>().notNull().default([]),
+		body: text("body").notNull(),
+		sha256: text("sha256").notNull(),
+	},
+	(table) => [
+		uniqueIndex("knowledge_documents_corpus_source_idx").on(table.corpusId, table.sourceId),
+		check("knowledge_documents_kind_check", sql`${table.kind} IN ('article', 'transcript')`),
+		check("knowledge_documents_channel_check", sql`(${table.kind} = 'transcript') = (${table.channel} IS NOT NULL)`),
+	],
+);
