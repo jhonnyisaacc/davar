@@ -1,0 +1,175 @@
+{
+	"model": "openai/gpt-oss-120b",
+	"rewrites": [
+		{
+			"id": "son-of-man-en",
+			"lang": "es",
+			"queries": [
+				"\"Bar Enash\" significado",
+				"\"Hijo del Hombre\" Yeshua contexto",
+				"\"Bar Enash\" en Mateo 24",
+				"\"Hijo del Hombre\" en los evangelios",
+				"\"Bar Enash\" en la Torá",
+				"\"Hijo del Hombre\" interpretación messiánica"
+			]
+		},
+		{
+			"id": "son-of-man-es",
+			"lang": "es",
+			"queries": [
+				"\"Bar Enash\" significado",
+				"\"Ben Adam\" interpretación bíblica",
+				"Hijo del Hombre en Mateo 24",
+				"Bar Enash en el Tanaj",
+				"Jesús como Bar Enash en los evangelios"
+			]
+		},
+		{
+			"id": "aba-en",
+			"lang": "es",
+			"queries": [
+				"¿Qué es Aba en la enseñanza \"Yeshua\"?",
+				"Aba significado \"Torá\"",
+				"Aba padre \"Hebreo\" \"YHWH\"",
+				"Aba concepto \"Elohim\""
+			]
+		},
+		{
+			"id": "aba-es",
+			"lang": "es",
+			"queries": [
+				"significado de Aba término hebreo",
+				"Aba en la Torá y Tanaj",
+				"Aba YHWH transliteración",
+				"¿Qué es Aba en la Biblia?",
+				"Aba concepto de Dios en hebreo"
+			]
+		},
+		{
+			"id": "mt5-abolish",
+			"lang": "es",
+			"queries": [
+				"¿           ",
+				"   ... ... ...",
+				"..."
+			]
+		},
+		{
+			"id": "abolio-es",
+			"lang": "es",
+			"queries": [
+				"\"Yeshua\" \"Torá\" abolió cruz",
+				"\"Yeshua\" \"cumplió\" \"Torá\" crucifixión",
+				"\"Yeshua\" \"Mishpatim\" \"cumplimiento\"",
+				"\"Yeshua\" \"ley\" \"Torá\" \"cruz\"",
+				"\"Yeshua\" \"nuevo pacto\" \"Torá\""
+			]
+		},
+		{
+			"id": "col2-sabbath",
+			"lang": "es",
+			"queries": [
+				"Colosenses 2 Shabat",
+				"no juzguen Shabat cristianos",
+				"Shabat en Colosenses 2:16",
+				"cumplir Shabat según la Torá",
+				"Jesucristo y la observancia del Shabat"
+			]
+		},
+		{
+			"id": "rom6-grace",
+			"lang": "es",
+			"queries": [
+				"Romanos 6:14 bajo la gracia",
+				"Torá no bajo la ley creyentes",
+				"ley vs gracia Romanos 6",
+				"¿Torá para creyentes?",
+				"Jesed y Torá en el Nuevo Pacto"
+			]
+		},
+		{
+			"id": "mk7-foods",
+			"lang": "es",
+			"queries": [
+				"\"Marcos 7:19\" kashrut cerdo",
+				"\"Marcos 7:19\" YHWH alimentos limpios",
+				"\"Marcos 7:19\" Torá prohibición cerdo",
+				"\"Marcos 7:19\" Yehoshua alimentos puros",
+				"\"Marcos 7:19\" besorah dieta kosher"
+			]
+		},
+		{
+			"id": "acts10-vision",
+			"lang": "es",
+			"queries": [
+				"visión de Pedro    ",
+				"         "
+			]
+		},
+		{
+			"id": "acts15-gentiles",
+			"lang": "es",
+			"queries": [
+				"\"Hechos 15\" goyim cuatro mandamientos",
+				"gentiles \"Torá\" \"Hechos 15\"",
+				"\"Hechos 15\" \"mishná\" \"cuatro reglas\"",
+				"goyim \"cumplir\" \"Torá\" \"Hechos 15\"",
+				"\"Hechos 15\" \"pacto\" \"gentiles\""
+			]
+		},
+		{
+			"id": "heb8-obsolete",
+			"lang": "es",
+			"queries": [
+				"\"Hebreos 8:13\" pacto antiguo Torá",
+				"\"Hebreos 8:13\" \"pacto viejo\" obsoleto",
+				"\"Hebreos 8:13\" \"Torá\" \"cobertura\"",
+				"\"Hebreos 8:13\" YHWH \"pacto\"",
+				"\"Hebreos 8:13\" \"cobertura del pacto\""
+			]
+		},
+		{
+			"id": "rom10-end",
+			"lang": "es",
+			"queries": [
+				"Romanos 10:4 fin de la ley",
+				"Romanos 10:4 Yeshua fin de la Torá",
+				"Romanos 10:4 Mashiaj cumplimiento de la ley",
+				"Romanos 10:4 YHWH propósito de la ley"
+			]
+		},
+		{
+			"id": "eph2-abolished",
+			"lang": "es",
+			"queries": [
+				"\"Efesios 2:15\" \"ley de los mandamientos\"",
+				"\"Efesios 2:15\" \"Torá\" \"ordinanzas\"",
+				"\"Efesios 2:15\" \"Mitzvot\" \"abrogó\"",
+				"\"Efesios 2:15\" \"cumplimiento\" \"Yeshua\"",
+				"\"Efesios 2:15\" \"pacto\" \"nuevo\""
+			]
+		},
+		{
+			"id": "gal-curse",
+			"lang": "es",
+			"queries": [
+				"\"Gálatas 3:13\" maldición de la ley",
+				"\"ley es maldición\" Gálatas 3:13",
+				"\"cursar la maldición\" Torá YHWH",
+				"\"cursar la maldición\" \"Gálatas 3\"",
+				"\"cursar la maldición\" \"ley\" \"cursar\""
+			]
+		},
+		{
+			"id": "israel-replaced",
+			"lang": "es",
+			"queries": [
+				"\"¿Reemplazó la Iglesia a Israel?\"",
+				"Iglesia reemplazo Israel Yeshua",
+				"pacto nuevo Israel iglesia Hebreos 8",
+				"pueblo de Dios Israel vs goyim",
+				"cumplimiento profecías Israel Mesías"
+			]
+		}
+	]
+}
