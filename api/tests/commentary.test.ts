@@ -219,7 +219,7 @@ describe("conversations", () => {
 		await knowledgeCorpus();
 		const { app } = makeTestContext(
 			generatorFor(
-				"No, being under grace does not cancel the Torah for the believer 【4†L1-L3】. Grace frees the believer from the rule of sin. [4, 1]",
+				"No, being under grace does not cancel the Torah for the believer 【4†L1-L3】. Grace frees the believer from the rule of sin. [4, 1] It leads to obeying the Torah from the heart ([1]) and frees the will (CARD 1).",
 			),
 		);
 		const { headers } = await identified();
@@ -230,7 +230,7 @@ describe("conversations", () => {
 		});
 		const answer = json as AnswerBody;
 		expect(answer.content).toBe(
-			"No, being under grace does not cancel the Torah for the believer [1]. Grace frees the believer from the rule of sin [1][2].",
+			"No, being under grace does not cancel the Torah for the believer [1]. Grace frees the believer from the rule of sin [1][2]. It leads to obeying the Torah from the heart [2] and frees the will [2].",
 		);
 		expect(answer.citations).toHaveLength(2);
 	});

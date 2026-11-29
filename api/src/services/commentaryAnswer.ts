@@ -84,12 +84,14 @@ function normalizeMarkers(raw: string): string {
 		.replace(/^```\w*\n?|\n?```$/g, "")
 		.replace(/【(\d+)[^】]*】/g, "[$1]")
 		.replace(/\[(\d+)†[^\]]*\]/g, "[$1]")
+		.replace(/[([]CARD\s*(\d+)[)\]]/g, "[$1]")
 		.replace(/\[(\d+(?:\s*,\s*\d+)+)\]/g, (_, list: string) =>
 			list
 				.split(",")
 				.map((n) => `[${n.trim()}]`)
 				.join(""),
 		)
+		.replace(/\(\s*((?:\[\d+\]\s*)+)\)/g, (_, group: string) => group.replace(/\s+/g, ""))
 		.replace(/([.!?])[ \t]*((?:\[\d+\])+)/g, " $2$1")
 		.trim();
 }
