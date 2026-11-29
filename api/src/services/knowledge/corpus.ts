@@ -77,7 +77,8 @@ function sha256(text: string): string {
 	return new Bun.CryptoHasher("sha256").update(text).digest("hex");
 }
 
-function splitFrontmatter(path: string, src: string): { meta: Record<string, unknown>; body: string } {
+function splitFrontmatter(path: string, raw: string): { meta: Record<string, unknown>; body: string } {
+	const src = raw.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n");
 	const match = src.match(/^---\n([\s\S]*?)\n---\n?/);
 	if (!match) throw new Error(`${path}: missing frontmatter`);
 	const meta = Bun.YAML.parse(match[1]!);
@@ -192,12 +193,14 @@ export async function importKnowledge(
 	options: { apply: boolean; revision: string },
 ): Promise<ImportOutcome> {
 	const { articles, transcripts } = counts(snapshot.documents);
-	const [existing] = await db.select().from(knowledgeCorpora).where(eq(knowledgeCorpora.digest, snapshot.digest));
 	if (!options.apply) {
-		return { status: "dry_run", digest: snapshot.digest, articles, transcripts, existing: existing?.state ?? null };
+		const [stored] = await db.select().from(knowledgeCorpora).where(eq(knowledgeCorpora.digest, snapshot.digest));
+		return { status: "dry_run", digest: snapshot.digest, articles, transcripts, existing: stored?.state ?? null };
 	}
-	if (existing?.state === "active") return { status: "already_active", corpus: identity(existing) };
 	return db.transaction(async (tx) => {
+		await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtext('knowledge-import'))`);
+		const [existing] = await tx.select().from(knowledgeCorpora).where(eq(knowledgeCorpora.digest, snapshot.digest));
+		if (existing?.state === "active") return { status: "already_active", corpus: identity(existing) };
 		const target =
 			existing ??
 			(
@@ -230,10 +233,12 @@ export async function importKnowledge(
 			.set({ state: "retired" })
 			.where(eq(knowledgeCorpora.state, "active"))
 			.returning({ id: knowledgeCorpora.id });
-		await tx
+		const activated = await tx
 			.update(knowledgeCorpora)
 			.set({ state: "active", activatedAt: sql`now()` })
-			.where(eq(knowledgeCorpora.id, target.id));
+			.where(eq(knowledgeCorpora.id, target.id))
+			.returning({ id: knowledgeCorpora.id });
+		if (activated.length !== 1) throw new Error(`corpus ${snapshot.digest} vanished during import`);
 		const keep = [target.id, ...retired.map((row) => row.id)];
 		const pruned = await tx
 			.delete(knowledgeCorpora)

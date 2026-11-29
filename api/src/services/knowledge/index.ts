@@ -156,17 +156,21 @@ function writeIndex(db: Database, documents: readonly KnowledgeDocument[]): void
 }
 
 function buildIndexFile(documents: readonly KnowledgeDocument[], file: string): void {
-	const partial = `${file}.${process.pid}.partial`;
-	rmSync(partial, { force: true });
-	const db = new Database(partial, { create: true });
+	const partial = `${file}.${process.pid}-${crypto.randomUUID()}.partial`;
 	try {
-		db.exec(SCHEMA);
-		db.transaction(() => writeIndex(db, documents))();
-		db.exec("INSERT INTO fts(fts) VALUES('rebuild')");
-	} finally {
-		db.close();
+		const db = new Database(partial, { create: true });
+		try {
+			db.exec(SCHEMA);
+			db.transaction(() => writeIndex(db, documents))();
+			db.exec("INSERT INTO fts(fts) VALUES('rebuild')");
+		} finally {
+			db.close();
+		}
+		renameSync(partial, file);
+	} catch (error) {
+		rmSync(partial, { force: true });
+		throw error;
 	}
-	renameSync(partial, file);
 }
 
 function ftsQuery(query: string): string {
@@ -310,8 +314,13 @@ function openIndex(file: string, digest: CorpusDigest, revision: string): Knowle
 	return { digest, revision, passages, evidence };
 }
 
+const RETRIEVAL_KEY = new Bun.CryptoHasher("sha256")
+	.update(JSON.stringify(RETRIEVAL))
+	.digest("hex")
+	.slice(0, 12);
+
 function indexFile(dir: string, digest: CorpusDigest): string {
-	return join(dir, `knowledge-${digest}-f${INDEX_FORMAT}.sqlite`);
+	return join(dir, `knowledge-${digest}-f${INDEX_FORMAT}-${RETRIEVAL_KEY}.sqlite`);
 }
 
 export function indexFromDocuments(snapshot: CorpusSnapshot, dir: string, revision: string): KnowledgeIndex {

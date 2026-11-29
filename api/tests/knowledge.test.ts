@@ -143,4 +143,16 @@ describe("knowledge corpus import", () => {
 		const index = await knowledgeIndex(db, scratch());
 		expect(index?.digest).toBe(older.digest);
 	});
+
+	test("a note saved with Windows line endings and a byte order mark still imports", async () => {
+		const root = checkoutCopy((dir) =>
+			writeFileSync(
+				join(dir, "content", "temas", "nota_windows.md"),
+				'\uFEFF---\r\ntitle: "Nota de Windows"\r\ntags: []\r\n---\r\n\r\n# Tesis\r\n\r\nLa nota usa saltos de línea de Windows.\r\n',
+			),
+		);
+		const snapshot = await readShaulCheckout(root);
+		expect(snapshot.documents.some((document) => document.title === "Nota de Windows")).toBe(true);
+	});
+
 });
