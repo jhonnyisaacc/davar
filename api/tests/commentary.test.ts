@@ -306,6 +306,21 @@ describe("conversations", () => {
 		expect(scripted.answerCalls()[1]!.messages.at(-1)!.content).toContain("Write the whole answer in Spanish.");
 	});
 
+	test("when the retry is worse, the stored record describes the answer that was kept", async () => {
+		await knowledgeCorpus();
+		const long = `${"Grace frees the believer from the rule of sin and keeps the Torah in force [1]. ".repeat(10)}`;
+		const scripted = generatorFor([long, "Grace and the law are both important topics for every believer today."]);
+		const { app } = makeTestContext(scripted);
+		const { headers } = await identified();
+		const { json } = await ask(app, headers, {
+			content: "Are believers under grace instead of under the law?",
+			request_id: "worse_retry_001",
+		});
+		const answer = json as AnswerBody;
+		expect(answer.content).toStartWith("Grace frees the believer");
+		expect(answer.generation).toMatchObject({ attempts: 2, defects: ["too_long"] });
+	});
+
 	test("an answer that never cites the evidence fails the message", async () => {
 		await knowledgeCorpus();
 		const scripted = generatorFor("Grace and the law are both important topics for every believer today.");

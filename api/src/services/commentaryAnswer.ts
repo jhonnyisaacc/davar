@@ -66,6 +66,7 @@ export interface AnswerTrace {
 	questionKind: QuestionKind;
 	evidence: Array<{ source_id: string; anchor: string; sha256: string }>;
 	attempts: AnswerCheck[];
+	chosen: AnswerCheck | null;
 	prompt: { system: string; messages: ChatTurn[] };
 }
 
@@ -85,6 +86,10 @@ function normalizeMarkers(raw: string): string {
 		.replace(/【(\d+)[^】]*】/g, "[$1]")
 		.replace(/\[(\d+)†[^\]]*\]/g, "[$1]")
 		.replace(/[([]CARD\s*(\d+)[)\]]/g, "[$1]")
+		.replace(/\[(\d+)\s*[-–]\s*(\d+)\]/g, (match, from: string, to: string) => {
+			const [a, b] = [Number(from), Number(to)];
+			return b > a && b - a < 10 ? Array.from({ length: b - a + 1 }, (_, i) => `[${a + i}]`).join("") : match;
+		})
 		.replace(/\[(\d+(?:\s*,\s*\d+)+)\]/g, (_, list: string) =>
 			list
 				.split(",")
@@ -238,8 +243,16 @@ export async function answer(
 		prompt = { system, messages: retry };
 		attempts.push(checkAnswer(await io.complete({ purpose: "answer", system, messages: retry, json: false }), items.length, request.locale));
 	}
-	const trace: AnswerTrace = { questionKind, evidence: await evidenceTrace(items), attempts, prompt };
-	const chosen = [...attempts].reverse().find((check) => !hardFailure(check));
+	const prompts = [{ system, messages }, prompt];
+	const chosenIndex = attempts.findLastIndex((check) => !hardFailure(check));
+	const chosen = attempts[chosenIndex];
+	const trace: AnswerTrace = {
+		questionKind,
+		evidence: await evidenceTrace(items),
+		attempts,
+		chosen: chosen ?? null,
+		prompt: prompts[chosenIndex === -1 ? attempts.length - 1 : chosenIndex]!,
+	};
 	if (!chosen) return { kind: "rejected", trace };
 	return { kind: "answered", ...citeAnswer(chosen.text, items, io.index.revision), trace };
 }

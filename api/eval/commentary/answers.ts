@@ -41,7 +41,7 @@ function openrouter(usage: { cost: number; calls: number }): Complete {
 					...(call.json ? { response_format: { type: "json_object" } } : {}),
 				}),
 			});
-			const body = (await response.json()) as {
+			const body = (await response.json().catch(() => ({}))) as {
 				choices?: Array<{ message?: { content?: unknown } }>;
 				usage?: { cost?: number };
 			};

@@ -93,13 +93,15 @@ export function correctionTurn(
 	return `Your answer broke these rules. Rewrite it and return only the corrected answer.\n${defects.map((defect) => `- ${fixes[defect]}`).join("\n")}`;
 }
 
+const OPEN_QUESTION = /^¿?\s*(what|who|how|why|which|qué|que|quién|quien|cómo|como|por qué|cuál|cual)\s/;
+const DEFINITION = /(is|es|son|are|significa|mean|means)(\s|\?|$)/;
+const OBJECTION =
+	/\b(says?|dice|declar|abol|replace|reemplaz|obsolet|curse|maldici|now clean|ahora limpi|no longer|ya no|only have to|solo (tienen|tenemos|hay|deben|debemos))/;
+
 export function classifyQuestion(question: string): QuestionKind {
 	const s = question.toLowerCase();
-	if (/\d+:\d+|\b(says?|dice|declar|abol|replace|reemplaz|obsolet|curse|maldici|now clean|ahora limpi|no longer|ya no|only have to|solo)/.test(s)) {
-		return "objection";
-	}
-	if (/^¿?\s*(what|who|qué|que|quién|quien|cuál|cual)\s.*(is|es|significa|mean|means)(\s|\?|$)/.test(s)) return "definition";
-	return "general";
+	if (OPEN_QUESTION.test(s)) return DEFINITION.test(s) ? "definition" : "general";
+	return OBJECTION.test(s) ? "objection" : "general";
 }
 
 export function parseRewrite(raw: string): string[] {
@@ -134,11 +136,15 @@ export function detectLanguage(text: string): AnswerLocale | "unknown" {
 	return es > en ? "es" : "en";
 }
 
+const ENGLISH_HINT = /\b(what|who|why|how|is|does|did|the|are|was)\b/;
+
 export function answerLocale(declared: AnswerLocale | null | undefined, question: string): AnswerLocale {
-	if (declared) return declared;
 	if (/[\u0590-\u05ff]/.test(question)) return "he";
+	const detected = detectLanguage(question);
+	if (detected !== "unknown") return detected;
 	if (SPANISH_HINT.test(normalizeText(question)) || /[¿¡ñáéíóú]/i.test(question)) return "es";
-	return "en";
+	if (ENGLISH_HINT.test(question.toLowerCase())) return "en";
+	return declared ?? "en";
 }
 
 const VOWELS: Record<string, string> = { a: "[aá]", e: "[eé]", i: "[ií]", o: "[oó]", u: "[uú]" };

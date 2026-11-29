@@ -328,7 +328,7 @@ export async function askCommentary(
 							: {
 									question_kind: outcome.trace.questionKind,
 									attempts: outcome.trace.attempts.length,
-									defects: outcome.trace.attempts.at(-1)?.defects ?? [],
+									defects: (outcome.trace.chosen ?? outcome.trace.attempts.at(-1))?.defects ?? [],
 									evidence: outcome.trace.evidence,
 								}),
 					},
