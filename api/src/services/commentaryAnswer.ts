@@ -90,6 +90,7 @@ function normalizeMarkers(raw: string): string {
 				.map((n) => `[${n.trim()}]`)
 				.join(""),
 		)
+		.replace(/([.!?])[ \t]*((?:\[\d+\])+)/g, " $2$1")
 		.trim();
 }
 

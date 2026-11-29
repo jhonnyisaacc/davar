@@ -219,7 +219,7 @@ describe("conversations", () => {
 		await knowledgeCorpus();
 		const { app } = makeTestContext(
 			generatorFor(
-				"No, being under grace does not cancel the Torah for the believer 【4†L1-L3】. Grace frees the believer from the rule of sin [4, 1].",
+				"No, being under grace does not cancel the Torah for the believer 【4†L1-L3】. Grace frees the believer from the rule of sin. [4, 1]",
 			),
 		);
 		const { headers } = await identified();
