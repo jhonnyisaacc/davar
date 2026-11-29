@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test } from "bun:test";
 import { createUser, testDb, truncateAll } from "./helper.js";
-import { reserveShared } from "../src/services/capabilities.js";
+import { reserveShared, sharedAvailable } from "../src/services/capabilities.js";
 import { generateCompletion, sharedModel, sharedOpenrouter } from "../src/services/provider.js";
 import type { ProviderHttp } from "../src/services/oauth.js";
 
@@ -39,7 +39,10 @@ describe("shared OpenRouter model", () => {
 		expect(sharedOpenrouter({ OPENROUTER_API_KEY: "k", SHARED_OPENROUTER_MODEL: "openrouter/free" })).toBe(true);
 		expect(sharedOpenrouter({ OPENROUTER_API_KEY: "k", SHARED_OPENROUTER_MODEL: "anthropic/claude-opus-5.5" })).toBe(false);
 		const { http } = recordingHttp();
-		await expect(complete("anthropic/claude-opus-5.5", http)).rejects.toThrow();
+		await expect(complete("anthropic/claude-opus-5.5", http)).rejects.toMatchObject({
+			code: "provider_not_supported",
+			status: 503,
+		});
 	});
 
 	test("a sponsored request caps price and asks for low reasoning", async () => {
@@ -68,6 +71,18 @@ describe("shared OpenRouter model", () => {
 		await reserveShared(db, first, env);
 		await reserveShared(db, first, env);
 		await expect(reserveShared(db, first, env)).rejects.toMatchObject({ status: 429 });
+		expect(await sharedAvailable(db, env, first)).toBe(false);
+		expect(await sharedAvailable(db, env, second)).toBe(true);
 		await reserveShared(db, second, env);
+	});
+
+	test("a reader refused by the global limit keeps their own daily answers", async () => {
+		const reader = await createUser();
+		const { db } = testDb();
+		const crowded = { SHARED_AI_USER_DAILY_LIMIT: "1", SHARED_AI_DAILY_LIMIT: "1" } as NodeJS.ProcessEnv;
+		await reserveShared(db, await createUser(), crowded);
+		await expect(reserveShared(db, reader, crowded)).rejects.toMatchObject({ status: 429 });
+		const quiet = { SHARED_AI_USER_DAILY_LIMIT: "1", SHARED_AI_DAILY_LIMIT: "1000" } as NodeJS.ProcessEnv;
+		await reserveShared(db, reader, quiet);
 	});
 });
