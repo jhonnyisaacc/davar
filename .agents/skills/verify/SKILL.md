@@ -49,7 +49,9 @@ bun scripts/control/web.ts state
 - `drive click <name>` clicks the first `button`, `a`, or `[role=button]` whose `aria-label`, or else whitespace-collapsed text, equals `<name>` exactly. Then it waits 800 ms and prints the URL and text. The name is case-sensitive and must match the whole label.
 - `drive select <label> <option>` picks the option whose visible text equals `<option>` in the `<select>` whose `aria-label` equals `<label>`. Quote a label with spaces. The label and option follow the UI language, so after a switch to Spanish the language control is `Idioma` and English is `Inglés`.
 - `state` prints the current URL, title, and text without acting.
-- The harness has no typing, scrolling, key-press, or viewport actions. A feature that needs them, such as city search, is out of reach until someone adds the action to `scripts/control/web.ts`. Report that instead of claiming the feature passed.
+- `drive type <label> <text>` sets the value of the `input` or `textarea` whose `aria-label` equals `<label>`, the way React sees typing. Quote a label with spaces.
+- `drive wait <text>` waits until the page text contains `<text>` and prints the wait in `ms`. It gives up after 120 s, or `DAVAR_WEB_WAIT_MS`.
+- The harness has no scrolling, key-press, or viewport actions. A feature that needs them is out of reach until someone adds the action to `scripts/control/web.ts`. Report that instead of claiming the feature passed.
 
 Routes come from `shared/destinations.ts`: `/verse/<Book>/<chapter>/<verse>`, `/home`, `/widgets` (calendar), `/assemblies`, `/commentary`, `/settings`, `/account`, `/sources`, `/commentary-sources`, `/support`, `/donate`, `/features`, `/terms`, `/privacy`, `/feedback`. Feature recipes are in [features/](features/README.md).
 
@@ -59,7 +61,7 @@ Routes come from `shared/destinations.ts`: `/verse/<Book>/<chapter>/<verse>`, `/
 bun scripts/control/web.ts evidence
 ```
 
-This writes `screenshot.png`, `state.txt` (URL, title, text), and a transcript, if one exists, to `artifacts/verify/web/<timestamp>-<last action>/` and prints that `path`. `artifacts/verify/` is git-ignored. Run `evidence` right after the action you are proving, because the folder is named after the last `open` or `click`.
+This writes a full-page `screenshot.png`, `state.txt` (URL, title, full text), and a transcript, if one exists, to `artifacts/verify/web/<timestamp>-<last action>/` and prints that `path`. `artifacts/verify/` is git-ignored. Run `evidence` right after the action you are proving, because the folder is named after the last `open` or `click`.
 
 Proof standards:
 
