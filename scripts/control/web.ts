@@ -325,6 +325,43 @@ async function drive(args: string[]): Promise<never> {
 			const state = await readState(page);
 			finish(true, { app, command: "drive", action: "select", name, option, url: state.url, text: state.text });
 		}
+		if (action === "type") {
+			const name = (args[1] ?? "").trim();
+			const value = args.slice(2).join(" ");
+			if (!name || !value) finish(false, { app, command: "drive", reason: "name-and-text-required" });
+			const typed = await evaluate<{ ok: boolean }>(
+				page,
+				`(() => {
+					const wanted = ${JSON.stringify(name)};
+					const field = Array.from(document.querySelectorAll("input, textarea")).find(
+						(node) => (node.getAttribute("aria-label") || "").replace(/\\s+/g, " ").trim() === wanted,
+					);
+					if (!(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement)) return { ok: false };
+					const proto = field instanceof HTMLInputElement ? HTMLInputElement.prototype : HTMLTextAreaElement.prototype;
+					Object.getOwnPropertyDescriptor(proto, "value").set.call(field, ${JSON.stringify(value)});
+					field.dispatchEvent(new Event("input", { bubbles: true }));
+					return { ok: true };
+				})()`,
+			);
+			if (!typed.ok) finish(false, { app, command: "drive", reason: "control-not-found", name });
+			rememberAction(app, `type ${name}`);
+			const state = await readState(page);
+			finish(true, { app, command: "drive", action: "type", name, url: state.url, text: state.text });
+		}
+		if (action === "wait") {
+			const wanted = args.slice(1).join(" ").trim();
+			if (!wanted) finish(false, { app, command: "drive", reason: "text-required" });
+			const started = Date.now();
+			const seen = await waitUntil(async () => {
+				const text = await evaluate<string>(page, "document.body?.innerText ?? ''");
+				return text.includes(wanted);
+			}, Number(process.env.DAVAR_WEB_WAIT_MS ?? 120000));
+			const elapsed = Date.now() - started;
+			if (seen !== "ok") finish(false, { app, command: "drive", reason: "text-timeout", wanted, ms: elapsed });
+			rememberAction(app, `wait ${wanted}`);
+			const state = await readState(page);
+			finish(true, { app, command: "drive", action: "wait", wanted, ms: elapsed, url: state.url, text: state.text });
+		}
 		finish(false, { app, command: "drive", reason: "unknown-action" });
 	} finally {
 		page.close();
@@ -352,10 +389,10 @@ async function evidence(): Promise<never> {
 			`(() => ({
 				url: location.href,
 				title: document.title,
-				text: (document.body?.innerText ?? "").replace(/\\s+/g, " ").trim().slice(0, 500)
+				text: (document.body?.innerText ?? "").replace(/\\s+/g, " ").trim()
 			}))()`,
 		);
-		const shot = await page.send("Page.captureScreenshot", { format: "png" });
+		const shot = await page.send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true });
 		const dir = evidenceDir(app, lastAction(app));
 		writeFileSync(join(dir, "screenshot.png"), Buffer.from(String(shot.data), "base64"));
 		writeFileSync(join(dir, "state.txt"), `url ${current.url}\ntitle ${current.title}\ntext ${current.text}\n`);

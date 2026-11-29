@@ -1,3 +1,6 @@
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { sql } from "drizzle-orm";
 import { createApp } from "../src/http/app.js";
 import type { AppDeps } from "../src/http/deps.js";
@@ -20,6 +23,8 @@ export const TEST_DATABASE_URL = (() => {
 	}
 	return url;
 })();
+
+export const KNOWLEDGE_INDEX_DIR = mkdtempSync(join(tmpdir(), "davar-knowledge-test-"));
 
 let handle: DbHandle | null = null;
 
@@ -69,6 +74,7 @@ export function testConfig(): ServerConfig {
 		sandbox: false,
 		encryptionPrimaryKey: "test-primary-key-for-davar-server-only-0001",
 		encryptionDeterministicKey: "test-deterministic-key-davar-only-0001",
+		knowledgeIndexDir: KNOWLEDGE_INDEX_DIR,
 		allowedHosts: [],
 		poolSize: 10,
 		port: 3000,

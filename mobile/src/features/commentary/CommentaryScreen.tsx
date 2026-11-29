@@ -38,8 +38,9 @@ import {
 	capabilitiesStore,
 } from "../product/useProductCapabilities";
 import { useTranslation } from "@/src/i18n/useTranslation";
+import { useAppStore, type AppState } from "@/src/store/useAppStore";
 import { ProviderConnections } from "./ProviderConnections";
-import { commentaryCitationLabel } from "@davar/shared/commentaryCitations";
+import { citationMarksLeftToRight, commentaryCitationLabel } from "@davar/shared/commentaryCitations";
 import { destinationOpen } from "@davar/shared/destinations";
 import { productApi, useSession } from "../account/session";
 import { useCommentaryContext } from "./context";
@@ -66,6 +67,7 @@ export default function CommentaryRoute() {
 function CommentaryScreen() {
 	const { capabilities, ready } = useProductCapabilities();
 	const { t } = useTranslation();
+	const language = useAppStore((state: AppState) => state.language);
 	const canConnect =
 		capabilities.flags.ai_provider_connections &&
 		capabilities.ai.providers.length > 0;
@@ -196,6 +198,7 @@ function CommentaryScreen() {
 						content,
 						context,
 						request_id: `request_${Date.now()}_${Math.random().toString(36).slice(2)}`,
+						locale: language,
 					},
 				});
 				setPrompt("");
@@ -455,15 +458,15 @@ function CommentaryScreen() {
 											writingDirection: rtl ? "rtl" : "ltr",
 										}}
 									>
-										{message.content}
+										{citationMarksLeftToRight(message.content)}
 									</Text>
-									{message.citations?.map((source) => (
+									{message.citations?.map((source, index) => (
 										<Pressable
-											key={source.source_id}
+											key={index}
 											onPress={() => void Linking.openURL(source.source_url)}
 										>
 											<Text style={{ fontSize: 11, color: accent }}>
-												{commentaryCitationLabel(source)}
+												{`[${index + 1}] ${commentaryCitationLabel(source)}`}
 											</Text>
 										</Pressable>
 									))}

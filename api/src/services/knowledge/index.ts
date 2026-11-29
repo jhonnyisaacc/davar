@@ -69,6 +69,7 @@ export interface EvidenceRequest {
 
 export interface KnowledgeIndex {
 	readonly digest: CorpusDigest;
+	readonly revision: string;
 	passages(queries: readonly string[]): Passage[];
 	evidence(request: EvidenceRequest): EvidenceItem[];
 }
@@ -240,7 +241,7 @@ function sourceRef(row: ChunkRow): SourceRef {
 	};
 }
 
-function openIndex(file: string, digest: CorpusDigest): KnowledgeIndex {
+function openIndex(file: string, digest: CorpusDigest, revision: string): KnowledgeIndex {
 	const db = new Database(file, { readonly: true });
 	const { title, heading, tags, text } = RETRIEVAL.columnWeights;
 	const search = db.query<{ id: number; source_id: string; kind: string; score: number }, [string]>(
@@ -310,7 +311,7 @@ function openIndex(file: string, digest: CorpusDigest): KnowledgeIndex {
 		];
 	}
 
-	return { digest, passages, evidence };
+	return { digest, revision, passages, evidence };
 }
 
 const RETRIEVAL_KEY = new Bun.CryptoHasher("sha256")
@@ -322,25 +323,25 @@ function indexFile(dir: string, digest: CorpusDigest): string {
 	return join(dir, `knowledge-${digest}-f${INDEX_FORMAT}-${RETRIEVAL_KEY}.sqlite`);
 }
 
-export function indexFromDocuments(snapshot: CorpusSnapshot, dir: string): KnowledgeIndex {
+export function indexFromDocuments(snapshot: CorpusSnapshot, dir: string, revision: string): KnowledgeIndex {
 	mkdirSync(dir, { recursive: true });
 	const file = indexFile(dir, snapshot.digest);
 	if (!existsSync(file)) buildIndexFile(snapshot.documents, file);
-	return openIndex(file, snapshot.digest);
+	return openIndex(file, snapshot.digest, revision);
 }
 
-let current: { digest: CorpusDigest; index: Promise<KnowledgeIndex> } | null = null;
+let current: { corpusId: string; index: Promise<KnowledgeIndex> } | null = null;
 
 export async function knowledgeIndex(db: DatabaseOrTx, dir: string): Promise<KnowledgeIndex | null> {
 	const corpus = await activeCorpus(db);
 	if (!corpus) return null;
-	if (current?.digest !== corpus.digest) {
+	if (current?.corpusId !== corpus.id) {
 		const index = (async () => {
 			const file = indexFile(dir, corpus.digest);
-			if (existsSync(file)) return openIndex(file, corpus.digest);
-			return indexFromDocuments({ digest: corpus.digest, documents: await corpusDocuments(db, corpus) }, dir);
+			if (existsSync(file)) return openIndex(file, corpus.digest, corpus.revision);
+			return indexFromDocuments({ digest: corpus.digest, documents: await corpusDocuments(db, corpus) }, dir, corpus.revision);
 		})();
-		current = { digest: corpus.digest, index };
+		current = { corpusId: corpus.id, index };
 		index.catch(() => {
 			if (current?.index === index) current = null;
 		});

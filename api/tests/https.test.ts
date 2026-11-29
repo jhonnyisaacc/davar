@@ -19,6 +19,7 @@ function config(partial: Partial<ServerConfig> = {}): ServerConfig {
 		encryptionPrimaryKey: "test-primary",
 		encryptionPreviousKeys: [],
 		encryptionDeterministicKey: "test-deterministic",
+		knowledgeIndexDir: "/tmp/davar-knowledge-https-test",
 		port: 3000,
 		...partial,
 	};

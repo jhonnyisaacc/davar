@@ -77,7 +77,7 @@ test("account changes clear private conversations while retaining citation links
 	expect(ui.getByRole("link").getAttribute("href")).toBe(
 		"https://example.test/section",
 	);
-	expect(ui.getByRole("link").textContent).toBe("Reviewed source — Meaning");
+	expect(ui.getByRole("link").textContent).toBe("[1] Reviewed source — Meaning");
 	ui.rerender(<CommentaryScreen {...props} account={null} />);
 	expect(ui.queryByText("Private answer")).toBeNull();
 	expect(ui.queryByRole("button", { name: "Saved consultation" })).toBeNull();
@@ -234,4 +234,21 @@ test("AI-off articles render Markdown with tables, credits, RTL and safe links",
 		"javascript:",
 	);
 	expect(ui.queryByRole("button", { name: "Send" })).toBeNull();
+});
+
+test("a question is sent with the reader's interface language", async () => {
+	request = spyOn(productApi, "request").mockImplementation(async (path) => {
+		if (path === "/capabilities") return enabled as never;
+		if (path === "/provider_connections") return { connections: [] } as never;
+		if (path === "/conversations") return { id: "new" } as never;
+		return { id: "new", title: "", messages: [] } as never;
+	});
+	await capabilitiesStore.refresh();
+	const ui = render(<CommentaryScreen {...props} language="es" prompt="¿Qué es Abá?" />);
+	fireEvent.click(ui.getByRole("button", { name: "Send" }));
+	await waitFor(() =>
+		expect(request.mock.calls.some(([path]) => path === "/conversations/new/messages")).toBe(true),
+	);
+	const [, options] = request.mock.calls.find(([path]) => path === "/conversations/new/messages")!;
+	expect((options as { body: { locale: string } }).body.locale).toBe("es");
 });

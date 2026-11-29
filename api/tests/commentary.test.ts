@@ -10,7 +10,9 @@ import {
 } from "./helper.js";
 import { resolveAccount } from "../src/services/accounts.js";
 import { providerConnections } from "../src/db/schema.js";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
+import { join } from "node:path";
+import { importKnowledge, readShaulCheckout } from "../src/services/knowledge/corpus.js";
 
 beforeEach(truncateAll);
 
@@ -26,9 +28,28 @@ async function identified(): Promise<{ id: string; headers: Record<string, strin
 	return { id, headers: await authHeaders(id) };
 }
 
-function generatorFor(text: string) {
+const FIXTURE = join(import.meta.dir, "fixtures", "shaul");
+const GRACE_REWRITE = JSON.stringify({ lang: "en", queries: ["bajo la gracia", "Romanos 6"] });
+const GRACE_ANSWER =
+	"No, being under grace does not cancel the Torah for the believer [4][1]. Grace frees the believer from the rule of sin [1].";
+
+interface GeneratorCall {
+	system: string;
+	messages: Array<{ role: string; content: string }>;
+	responseSchema?: Record<string, unknown>;
+}
+
+function generatorFor(answers: string | string[], rewrite = GRACE_REWRITE) {
+	const replies = Array.isArray(answers) ? answers : [answers];
+	const calls: GeneratorCall[] = [];
 	return {
-		generator: async () => text,
+		calls,
+		answerCalls: () => calls.filter((call) => !call.responseSchema),
+		generator: async (input: GeneratorCall) => {
+			calls.push(input);
+			if (input.responseSchema) return rewrite;
+			return replies[Math.min(calls.filter((call) => !call.responseSchema).length, replies.length) - 1]!;
+		},
 		env: {
 			...process.env,
 			NODE_ENV: "test",
@@ -39,48 +60,44 @@ function generatorFor(text: string) {
 	};
 }
 
-async function commentaryArticle(sourceId = "fixture:commentary"): Promise<void> {
-	const { articles } = await import("../src/db/schema.js");
-	const { enc } = await import("../src/services/fields.js");
-	const key = "test-primary-key-for-davar-server-only-0001";
-	await testDb()
-		.db.insert(articles)
-		.values({
-			sourceId,
-			title: "Study this passage",
-			locale: "en",
-			body: await enc(
-				"This passage is supplied evidence for a study. Its interpretation needs verification.",
-				key,
-			),
-			sourceUrl: "https://shaul.vercel.app/fixture",
-			attribution: "Synthetic test note",
-			revision: "fixture",
-			inputHash: "fixture",
-			publicationState: "published",
-			permissions: { public_display: true, ai_grounding: true },
-			references: [
-				{ system_id: "davar-v1", kind: "verse", book_id: "john", chapter: 1, verse: 51 },
-			],
-		});
+async function knowledgeCorpus(): Promise<void> {
+	await importKnowledge(testDb().db, await readShaulCheckout(FIXTURE), { apply: true, revision: "fixture-rev" });
 }
 
-function groundedJson(sourceId = "fixture:commentary"): string {
-	return JSON.stringify({
-		answer: {
-			positive_label: "Qué es",
-			positive: ["Study this passage cautiously"],
-			negative_label: "Qué no es",
-			negative: ["A settled definition"],
-			caution: null,
-		},
-		source_ids: [sourceId],
+async function sharedBuckets(): Promise<number> {
+	const rows = await testDb().db.execute(
+		sql`SELECT count(*)::int AS count FROM rate_limits WHERE bucket LIKE 'shared-ai/%'`,
+	);
+	return (rows[0] as { count: number }).count;
+}
+
+type AnswerBody = {
+	id: string;
+	state: string;
+	content: string;
+	citations: Array<Record<string, unknown>>;
+	generation: Record<string, unknown>;
+};
+
+async function ask(
+	app: ReturnType<typeof makeTestContext>["app"],
+	headers: Record<string, string>,
+	body: Record<string, unknown>,
+): Promise<{ status: number; conversation: string; json: unknown }> {
+	const created = (await (
+		await app.request("/api/v1/conversations", { method: "POST", headers, body: JSON.stringify({ title: "Study" }) })
+	).json()) as { id: string };
+	const res = await app.request(`/api/v1/conversations/${created.id}/messages`, {
+		method: "POST",
+		headers,
+		body: JSON.stringify(body),
 	});
+	return { status: res.status, conversation: created.id, json: await res.json() };
 }
 
 describe("conversations", () => {
 	test("ownership is enforced across accounts", async () => {
-		const { app } = makeTestContext(generatorFor("No supplied evidence supports an answer."));
+		const { app } = makeTestContext(generatorFor(GRACE_ANSWER));
 		const first = await identified();
 		const second = await identified();
 		const created = await app.request("/api/v1/conversations", {
@@ -104,7 +121,7 @@ describe("conversations", () => {
 	});
 
 	test("messages validate input before spending quota", async () => {
-		const { app } = makeTestContext(generatorFor("answer"));
+		const { app } = makeTestContext(generatorFor(GRACE_ANSWER));
 		const { headers } = await identified();
 		const created = (await (
 			await app.request("/api/v1/conversations", {
@@ -143,88 +160,214 @@ describe("conversations", () => {
 		expect(await badContext.json()).toEqual({ error: { code: "invalid_reference" } });
 	});
 
-	test("shared AI answers from evidence without consuming quota", async () => {
-		await commentaryArticle();
-		const { app } = makeTestContext(generatorFor(groundedJson()));
+	test("a cited answer is stored with citations renumbered in order of use", async () => {
+		await knowledgeCorpus();
+		const scripted = generatorFor(GRACE_ANSWER);
+		const { app } = makeTestContext(scripted);
 		const { headers } = await identified();
-		const created = (await (
-			await app.request("/api/v1/conversations", {
-				method: "POST",
-				headers,
-				body: JSON.stringify({ title: "Study" }),
-			})
-		).json()) as { id: string };
-
-		const first = await app.request(`/api/v1/conversations/${created.id}/messages`, {
-			method: "POST",
-			headers,
-			body: JSON.stringify({ content: "Study this passage", request_id: "request_001" }),
-		});
+		const question = { content: "Are believers under grace instead of under the law?", request_id: "request_001", locale: "en" };
+		const first = await ask(app, headers, question);
 		expect(first.status).toBe(200);
-		const answer = (await first.json()) as {
-			id: string;
-			state: string;
-			content: string;
-			citations: Array<{ source_id: string }>;
-			generation: Record<string, unknown>;
-		};
+		const answer = first.json as AnswerBody;
 		expect(answer.state).toBe("complete");
-		expect(answer.generation.material_state).toBe("generated");
-		expect(answer.generation.provider).toBe("openrouter");
-		expect(answer.generation.evidence_status).toBe("supplied");
-		expect(answer.citations.map((item) => item.source_id)).toEqual(["fixture:commentary"]);
-		expect(answer.content).toContain("Study this passage cautiously");
+		expect(answer.content).toBe(
+			"No, being under grace does not cancel the Torah for the believer [1][2]. Grace frees the believer from the rule of sin [2].",
+		);
+		expect(answer.citations).toEqual([
+			{
+				kind: "article",
+				source_id: "shaul:content/besorah/romanos_6_gracia",
+				source_url: "https://shaul.vercel.app/besorah/romanos_6_gracia",
+				title: "Romanos 6: bajo la gracia y la Torá",
+				revision: "fixture-rev",
+				attribution: "Shaul — original public study note",
+			},
+			{
+				kind: "article",
+				source_id: "shaul:content/besorah/romanos_6_gracia",
+				source_url: "https://shaul.vercel.app/besorah/romanos_6_gracia",
+				title: "Romanos 6: bajo la gracia y la Torá",
+				revision: "fixture-rev",
+				attribution: "Shaul — original public study note",
+				section_labels: ["Tesis", "Conclusión"],
+			},
+		]);
+		expect(answer.generation).toMatchObject({
+			provider: "openrouter",
+			material_state: "generated",
+			evidence_status: "supplied",
+			locale: "en",
+			corpus_revision: "fixture-rev",
+			attempts: 1,
+		});
+		expect(JSON.stringify(answer.generation)).not.toContain("bajo la gracia");
+		expect(scripted.calls).toHaveLength(2);
 
-		const retry = await app.request(`/api/v1/conversations/${created.id}/messages`, {
+		const replay = await app.request(`/api/v1/conversations/${first.conversation}/messages`, {
 			method: "POST",
 			headers,
-			body: JSON.stringify({ content: "Study this passage", request_id: "request_001" }),
+			body: JSON.stringify(question),
 		});
-		expect(((await retry.json()) as { id: string }).id).toBe(answer.id);
+		expect(((await replay.json()) as { id: string }).id).toBe(answer.id);
+		expect(scripted.calls).toHaveLength(2);
 
 		const me = await app.request("/api/v1/account", { headers });
 		expect(((await me.json()) as { consultations_remaining: number }).consultations_remaining).toBe(1);
 	});
 
-	test("missing evidence answers from coverage without calling or consuming", async () => {
-		let calls = 0;
-		const base = generatorFor(groundedJson());
-		const { app } = makeTestContext({
-			...base,
-			generator: async () => {
-				calls += 1;
-				return groundedJson();
-			},
-		});
+	test("a conversation lists each question before its answer", async () => {
+		await knowledgeCorpus();
+		const { app } = makeTestContext(generatorFor(GRACE_ANSWER));
 		const { headers } = await identified();
-		const created = (await (
-			await app.request("/api/v1/conversations", {
-				method: "POST",
-				headers,
-				body: JSON.stringify({ title: "Missing" }),
-			})
-		).json()) as { id: string };
-		const res = await app.request(`/api/v1/conversations/${created.id}/messages`, {
+		const first = await ask(app, headers, { content: "Are believers under grace?", request_id: "request_order_1", locale: "en" });
+		await app.request(`/api/v1/conversations/${first.conversation}/messages`, {
 			method: "POST",
 			headers,
-			body: JSON.stringify({ content: "Xyzzyplugh quantum", request_id: "missing_001" }),
+			body: JSON.stringify({ content: "And under the law?", request_id: "request_order_2", locale: "en" }),
 		});
-		expect(res.status).toBe(200);
-		const answer = (await res.json()) as {
-			content: string;
-			citations: unknown[];
-			generation: Record<string, unknown>;
+		const listed = (await (await app.request(`/api/v1/conversations/${first.conversation}`, { headers })).json()) as {
+			messages: Array<{ role: string; content: string }>;
 		};
-		expect(answer.content).toContain("couldn't find matching public passages");
+		expect(listed.messages.map((message) => message.role)).toEqual(["user", "assistant", "user", "assistant"]);
+		expect(listed.messages[2]?.content).toBe("And under the law?");
+	});
+
+	test("model citation marks are normalized before numbering", async () => {
+		await knowledgeCorpus();
+		const { app } = makeTestContext(
+			generatorFor(
+				"No, being under grace does not cancel the Torah for the believer 【4†L1-L3】. Grace frees the believer from the rule of sin. [4, 1] It leads to obeying the Torah from the heart ([1]) and frees the will (CARD 1).",
+			),
+		);
+		const { headers } = await identified();
+		const { json } = await ask(app, headers, {
+			content: "Are believers under grace instead of under the law?",
+			request_id: "marks_001",
+			locale: "en",
+		});
+		const answer = json as AnswerBody;
+		expect(answer.content).toBe(
+			"No, being under grace does not cancel the Torah for the believer [1]. Grace frees the believer from the rule of sin [1][2]. It leads to obeying the Torah from the heart [2] and frees the will [2].",
+		);
+		expect(answer.citations).toHaveLength(2);
+	});
+
+	test("a transcript citation links to the moment in the video", async () => {
+		await knowledgeCorpus();
+		const { app } = makeTestContext(
+			generatorFor(
+				"Bar Enash is the title from Daniel seven that the lesson reads for the class [1].",
+				JSON.stringify({ queries: ["Bar Enash"] }),
+			),
+		);
+		const { headers } = await identified();
+		const { json } = await ask(app, headers, { content: "What is Bar Enash?", request_id: "moment_001", locale: "en" });
+		expect((json as AnswerBody).citations).toEqual([
+			{
+				kind: "transcript",
+				source_id: "youtube:fixtureVid01",
+				source_url: "https://www.youtube.com/watch?v=fixtureVid01&t=125s",
+				title: "Clase sintética sobre el Hijo del Hombre",
+				revision: "fixture-rev",
+				attribution: "Eric de Jesús Rodríguez Mendoza — video lesson (automatic transcript)",
+				channel: "Eric de Jesús Rodríguez Mendoza",
+				start_seconds: 125,
+			},
+		]);
+	});
+
+	test("missing evidence answers from coverage in the reader's locale without an answer call", async () => {
+		await knowledgeCorpus();
+		const scripted = generatorFor(GRACE_ANSWER, JSON.stringify({ queries: ["xyzzy"] }));
+		const { app } = makeTestContext(scripted);
+		const { headers } = await identified();
+		const { status, json } = await ask(app, headers, { content: "Xyzzyplugh quantum", request_id: "missing_001", locale: "es" });
+		expect(status).toBe(200);
+		const answer = json as AnswerBody;
+		expect(answer.content).toContain("No encontré pasajes públicos");
 		expect(answer.citations).toEqual([]);
-		expect(answer.generation.provider).toBe(null);
 		expect(answer.generation.evidence_status).toBe("missing");
-		expect(calls).toBe(0);
+		expect(scripted.calls).toHaveLength(1);
+		expect(scripted.answerCalls()).toHaveLength(0);
+	});
+
+	test("shared quota is reserved only when a provider call happens", async () => {
+		const scripted = generatorFor(GRACE_ANSWER);
+		const { app } = makeTestContext(scripted);
+		const { headers } = await identified();
+		const uncovered = await ask(app, headers, { content: "What is grace?", request_id: "nocorpus_001" });
+		expect((uncovered.json as AnswerBody).content).toContain("couldn't find matching public passages");
+		expect((uncovered.json as AnswerBody).generation.provider).toBe(null);
+		expect(scripted.calls).toHaveLength(0);
+		expect(await sharedBuckets()).toBe(0);
+
+		await knowledgeCorpus();
+		await ask(app, headers, { content: "Are believers under grace instead of under the law?", request_id: "covered_001" });
+		expect(scripted.calls).toHaveLength(2);
+		expect(await sharedBuckets()).toBeGreaterThan(0);
+	});
+
+	test("an answer in the wrong language is retried once with a correction", async () => {
+		await knowledgeCorpus();
+		const scripted = generatorFor([
+			GRACE_ANSWER,
+			"No, estar bajo la gracia no anula la Torah para el creyente [1]. La gracia libra del dominio del pecado [1].",
+		]);
+		const { app } = makeTestContext(scripted);
+		const { headers } = await identified();
+		const { json } = await ask(app, headers, { content: "¿Estamos bajo la gracia y no bajo la ley?", request_id: "lang_001", locale: "es" });
+		const answer = json as AnswerBody;
+		expect(answer.content).toStartWith("No, estar bajo la gracia");
+		expect(answer.generation.attempts).toBe(2);
+		expect(scripted.answerCalls()).toHaveLength(2);
+		expect(scripted.answerCalls()[1]!.messages.at(-1)!.content).toContain("Write the whole answer in Spanish.");
+	});
+
+	test("when the retry is worse, the stored record describes the answer that was kept", async () => {
+		await knowledgeCorpus();
+		const long = `${"Grace frees the believer from the rule of sin and keeps the Torah in force [1]. ".repeat(10)}`;
+		const scripted = generatorFor([long, "Grace and the law are both important topics for every believer today."]);
+		const { app } = makeTestContext(scripted);
+		const { headers } = await identified();
+		const { json } = await ask(app, headers, {
+			content: "Are believers under grace instead of under the law?",
+			request_id: "worse_retry_001",
+		});
+		const answer = json as AnswerBody;
+		expect(answer.content).toStartWith("Grace frees the believer");
+		expect(answer.generation).toMatchObject({ attempts: 2, defects: ["too_long"] });
+	});
+
+	test("an answer that never cites the evidence fails the message", async () => {
+		await knowledgeCorpus();
+		const scripted = generatorFor("Grace and the law are both important topics for every believer today.");
+		const { app } = makeTestContext(scripted);
+		const { headers } = await identified();
+		const { status, conversation, json } = await ask(app, headers, {
+			content: "Are believers under grace instead of under the law?",
+			request_id: "uncited_001",
+		});
+		expect(status).toBe(503);
+		expect(json).toEqual({ error: { code: "invalid_grounded_response" } });
+		expect(scripted.answerCalls()).toHaveLength(2);
+		const show = (await (await app.request(`/api/v1/conversations/${conversation}`, { headers })).json()) as {
+			messages: Array<{ state: string }>;
+		};
+		expect(show.messages.map((message) => message.state)).toContain("failed");
+	});
+
+	test("an unsupported locale is rejected before any provider call", async () => {
+		const scripted = generatorFor(GRACE_ANSWER);
+		const { app } = makeTestContext(scripted);
+		const { headers } = await identified();
+		const { status } = await ask(app, headers, { content: "Hello", request_id: "locale_001", locale: "fr" });
+		expect(status).toBe(422);
+		expect(scripted.calls).toHaveLength(0);
 	});
 
 	test("closed flags make AI unavailable without spending", async () => {
 		const { app } = makeTestContext({
-			...generatorFor(groundedJson()),
+			...generatorFor(GRACE_ANSWER),
 			flags: { ...OPEN_FLAGS, ai_provider_connections: false, ai_shared_openrouter: false },
 		});
 		const { headers } = await identified();
@@ -238,9 +381,9 @@ describe("conversations", () => {
 	});
 
 	test("unexpected provider failure is marked without consuming quota", async () => {
-		await commentaryArticle();
+		await knowledgeCorpus();
 		let calls = 0;
-		const base = generatorFor(groundedJson());
+		const base = generatorFor(GRACE_ANSWER);
 		const { app } = makeTestContext({
 			...base,
 			generator: async () => {
@@ -273,8 +416,8 @@ describe("conversations", () => {
 	});
 
 	test("approved personal connections take precedence over shared AI", async () => {
-		await commentaryArticle();
-		const { app } = makeTestContext(generatorFor(groundedJson()));
+		await knowledgeCorpus();
+		const { app } = makeTestContext(generatorFor(GRACE_ANSWER));
 		const { id, headers } = await identified();
 		const linked = await app.request("/api/v1/provider_connections", {
 			method: "POST",
@@ -293,7 +436,7 @@ describe("conversations", () => {
 			method: "POST",
 			headers,
 			body: JSON.stringify({
-				content: "Study this passage",
+				content: "Are believers under grace instead of under the law?",
 				request_id: "connected_001",
 				provider: "chatgpt",
 			}),
@@ -307,15 +450,11 @@ describe("conversations", () => {
 			.from(providerConnections)
 			.where(eq(providerConnections.userId, id));
 		expect(JSON.stringify(stored)).not.toContain("sandbox-key-value");
-		const { sql } = await import("drizzle-orm");
-		const buckets = await testDb().db.execute(
-			sql`SELECT count(*)::int AS count FROM rate_limits WHERE bucket LIKE 'shared-ai/%'`,
-		);
-		expect((buckets[0] as { count: number }).count).toBe(0);
+		expect(await sharedBuckets()).toBe(0);
 	});
 
 	test("memory resets and busy conversations cannot be deleted", async () => {
-		const { app } = makeTestContext(generatorFor("answer"));
+		const { app } = makeTestContext(generatorFor(GRACE_ANSWER));
 		const { headers } = await identified();
 		const created = (await (
 			await app.request("/api/v1/conversations", {
@@ -337,7 +476,7 @@ describe("conversations", () => {
 	});
 
 	test("provider connections validate credentials and stay private", async () => {
-		const { app } = makeTestContext(generatorFor(groundedJson()));
+		const { app } = makeTestContext(generatorFor(GRACE_ANSWER));
 		const guest = await createUser({ profile: READER_PROFILE, admittedAt: null });
 		const forbidden = await app.request("/api/v1/provider_connections", {
 			method: "POST",
@@ -363,9 +502,9 @@ describe("conversations", () => {
 		expect(await unsupported.json()).toEqual({ error: { code: "provider_not_supported" } });
 
 		const { app: gated } = makeTestContext({
-			...generatorFor(groundedJson()),
+			...generatorFor(GRACE_ANSWER),
 			env: {
-				...generatorFor(groundedJson()).env,
+				...generatorFor(GRACE_ANSWER).env,
 				AI_CONNECTION_PROVIDERS: "chatgpt",
 			} as NodeJS.ProcessEnv,
 		});
@@ -378,7 +517,7 @@ describe("conversations", () => {
 		expect(await unapproved.json()).toEqual({ error: { code: "provider_not_supported" } });
 
 		const { app: closed } = makeTestContext({
-			...generatorFor(groundedJson()),
+			...generatorFor(GRACE_ANSWER),
 			flags: { ...OPEN_FLAGS, ai_provider_connections: false, ai_shared_openrouter: false },
 		});
 		const disabled = await closed.request("/api/v1/provider_connections", {

@@ -1,7 +1,10 @@
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { z } from "zod";
 import { parseHostList } from "./hosts.js";
 import { allowedOrigins } from "../services/webOrigins.js";
 import { DEFAULT_TRUSTED_PROXIES } from "../services/remoteIp.js";
+import { parseDevFlags } from "../services/flags.js";
 
 export type AppEnv = "development" | "test" | "staging" | "production";
 
@@ -18,6 +21,7 @@ export interface ServerConfig {
 	encryptionPrimaryKey: string;
 	encryptionPreviousKeys: string[];
 	encryptionDeterministicKey: string;
+	knowledgeIndexDir: string;
 	port: number;
 }
 
@@ -36,9 +40,11 @@ const rawEnvSchema = z.object({
 	WEB_ORIGINS: z.string().optional(),
 	TRUSTED_PROXIES: z.string().optional(),
 	DAVAR_DEV_SANDBOX: z.string().optional(),
+	DAVAR_DEV_FLAGS: z.string().optional(),
 	DAVAR_ENCRYPTION_PRIMARY_KEY: z.string().optional(),
 	DAVAR_ENCRYPTION_PREVIOUS_KEYS: z.string().optional(),
 	DAVAR_ENCRYPTION_DETERMINISTIC_KEY: z.string().optional(),
+	KNOWLEDGE_INDEX_DIR: z.string().optional(),
 });
 
 type RawEnv = z.infer<typeof rawEnvSchema>;
@@ -93,6 +99,16 @@ export const serverEnvSchema: z.ZodType<ServerConfig, z.ZodTypeDef, RawEnv> = ra
 		}
 		if (env.DAVAR_DEV_SANDBOX === "1" && name !== "development") {
 			issue(ctx, "DAVAR_DEV_SANDBOX is development-only", "DAVAR_DEV_SANDBOX");
+			return;
+		}
+		if (present(env.DAVAR_DEV_FLAGS) && name !== "development") {
+			issue(ctx, "DAVAR_DEV_FLAGS is development-only", "DAVAR_DEV_FLAGS");
+			return;
+		}
+		try {
+			parseDevFlags(env.DAVAR_DEV_FLAGS);
+		} catch (error) {
+			issue(ctx, (error as Error).message, "DAVAR_DEV_FLAGS");
 			return;
 		}
 		if (name === "staging" || name === "production") {
@@ -174,6 +190,7 @@ export const serverEnvSchema: z.ZodType<ServerConfig, z.ZodTypeDef, RawEnv> = ra
 			encryptionPreviousKeys: splitList(env.DAVAR_ENCRYPTION_PREVIOUS_KEYS),
 			encryptionDeterministicKey:
 				env.DAVAR_ENCRYPTION_DETERMINISTIC_KEY ?? "davar-local-only-deterministic01",
+			knowledgeIndexDir: present(env.KNOWLEDGE_INDEX_DIR) ? env.KNOWLEDGE_INDEX_DIR : join(tmpdir(), "davar-knowledge"),
 			port,
 		};
 	});

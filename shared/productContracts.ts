@@ -102,9 +102,12 @@ export type Article = {
 	permissions?: { public_display?: boolean; ai_grounding?: boolean };
 };
 export type Citation = {
+	kind?: "article" | "transcript";
 	article_id?: string;
 	title?: string;
 	section_labels?: string[];
+	channel?: string;
+	start_seconds?: number;
 	source_id: string;
 	source_url: string;
 	revision: string;

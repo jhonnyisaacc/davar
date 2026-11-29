@@ -17,7 +17,7 @@ const snapshot = await readShaulCheckout(shaulDir);
 const readMs = performance.now() - started;
 started = performance.now();
 const indexDir = mkdtempSync(join(tmpdir(), "davar-knowledge-eval-"));
-const index = indexFromDocuments(snapshot, indexDir);
+const index = indexFromDocuments(snapshot, indexDir, "eval");
 const buildMs = performance.now() - started;
 
 const hit = (gold: readonly string[], passages: readonly Passage[]) =>

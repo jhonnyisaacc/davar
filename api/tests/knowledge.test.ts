@@ -36,7 +36,7 @@ describe("knowledge index", () => {
 	});
 
 	test("a rewritten Spanish query finds the Spanish article an English question misses", async () => {
-		const index = indexFromDocuments(await readShaulCheckout(FIXTURE), scratch());
+		const index = indexFromDocuments(await readShaulCheckout(FIXTURE), scratch(), "fixture");
 		const question = "Are believers under grace instead of under the law?";
 		expect(index.passages([question])).toEqual([]);
 		const found = index.passages([question, "bajo la gracia", "Romanos 6"]);
@@ -49,7 +49,7 @@ describe("knowledge index", () => {
 	});
 
 	test("a transcript citation links to the moment the passage starts", async () => {
-		const index = indexFromDocuments(await readShaulCheckout(FIXTURE), scratch());
+		const index = indexFromDocuments(await readShaulCheckout(FIXTURE), scratch(), "fixture");
 		const [passage] = index.passages(["Bar Enash"]);
 		expect(passage?.source).toMatchObject({
 			kind: "transcript",
@@ -63,7 +63,7 @@ describe("knowledge index", () => {
 	});
 
 	test("evidence numbers the article card first, built from its Tesis and Conclusión", async () => {
-		const index = indexFromDocuments(await readShaulCheckout(FIXTURE), scratch());
+		const index = indexFromDocuments(await readShaulCheckout(FIXTURE), scratch(), "fixture");
 		const items = index.evidence({ question: "¿Estamos bajo la gracia?", queries: ["gracia Torá"], reference: null });
 		expect(items.map((item) => item.n)).toEqual(items.map((_, i) => i + 1));
 		const roles = items.map((item) => item.role);
@@ -77,7 +77,7 @@ describe("knowledge index", () => {
 	});
 
 	test("a reader reference adds the Spanish book and chapter to the search", async () => {
-		const index = indexFromDocuments(await readShaulCheckout(FIXTURE), scratch());
+		const index = indexFromDocuments(await readShaulCheckout(FIXTURE), scratch(), "fixture");
 		const reference = { system_id: "davar-v1", kind: "verse", book_id: "romans", chapter: 6, verse: 14 };
 		expect(String(index.evidence({ question: "What does this verse mean?", queries: [], reference })[0]?.source.sourceId)).toBe(
 			"shaul:content/besorah/romanos_6_gracia",
@@ -92,7 +92,7 @@ describe("knowledge index", () => {
 			"youtube:fixtureVid01",
 			"youtube:fixtureVid02",
 		]);
-		expect(indexFromDocuments(snapshot, scratch()).passages(["zafiroborrador"])).toEqual([]);
+		expect(indexFromDocuments(snapshot, scratch(), "fixture").passages(["zafiroborrador"])).toEqual([]);
 	});
 
 	test("an unknown transcript channel directory fails the read", async () => {
