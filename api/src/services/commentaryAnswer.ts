@@ -271,6 +271,7 @@ export async function simulatedAnswer(
 			questionKind: classifyQuestion(request.question),
 			evidence: await evidenceTrace(items),
 			attempts: [],
+			chosen: null,
 			prompt: { system: "", messages: [] },
 		},
 	};
