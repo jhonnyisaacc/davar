@@ -198,6 +198,7 @@ export async function askCommentary(
 			content: await enc(input.content as string, input.primaryKey),
 			context: input.context ? await encJson(input.context, input.primaryKey) : null,
 			state: "complete",
+			createdAt: sql`clock_timestamp()`,
 		});
 		const created = await tx
 			.insert(messages)
@@ -208,6 +209,7 @@ export async function askCommentary(
 				requestId: input.requestId as string,
 				state: "pending",
 				generation: { sponsored },
+				createdAt: sql`clock_timestamp()`,
 			})
 			.returning({ id: messages.id });
 		const row = created[0];

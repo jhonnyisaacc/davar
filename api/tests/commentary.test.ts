@@ -215,6 +215,23 @@ describe("conversations", () => {
 		expect(((await me.json()) as { consultations_remaining: number }).consultations_remaining).toBe(1);
 	});
 
+	test("a conversation lists each question before its answer", async () => {
+		await knowledgeCorpus();
+		const { app } = makeTestContext(generatorFor(GRACE_ANSWER));
+		const { headers } = await identified();
+		const first = await ask(app, headers, { content: "Are believers under grace?", request_id: "request_order_1", locale: "en" });
+		await app.request(`/api/v1/conversations/${first.conversation}/messages`, {
+			method: "POST",
+			headers,
+			body: JSON.stringify({ content: "And under the law?", request_id: "request_order_2", locale: "en" }),
+		});
+		const listed = (await (await app.request(`/api/v1/conversations/${first.conversation}`, { headers })).json()) as {
+			messages: Array<{ role: string; content: string }>;
+		};
+		expect(listed.messages.map((message) => message.role)).toEqual(["user", "assistant", "user", "assistant"]);
+		expect(listed.messages[2]?.content).toBe("And under the law?");
+	});
+
 	test("model citation marks are normalized before numbering", async () => {
 		await knowledgeCorpus();
 		const { app } = makeTestContext(
