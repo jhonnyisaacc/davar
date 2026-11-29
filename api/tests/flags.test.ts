@@ -195,3 +195,54 @@ describe("PostHog feature flags", () => {
 		expect(evaluated.account_sign_in).toBe(true);
 	});
 });
+
+describe("development flag overrides", () => {
+	const refused: ProviderHttp = {
+		async json() {
+			throw new Error("PostHog must not be asked");
+		},
+	};
+
+	test("development opens the named flags without asking PostHog", async () => {
+		const env = posthogEnv({
+			NODE_ENV: "development",
+			DAVAR_DEV_FLAGS: "commentary, ai_shared_openrouter,account_sign_in",
+		});
+		expect(await evaluateFlags("user-1", { env, http: refused })).toEqual({
+			...CLOSED_FLAGS,
+			commentary: true,
+			ai_shared_openrouter: true,
+			account_sign_in: true,
+		});
+		const all = posthogEnv({ NODE_ENV: "development", DAVAR_DEV_FLAGS: "all" });
+		expect(await evaluateFlags(null, { env: all, http: refused })).toEqual(OPEN_FLAGS);
+	});
+
+	test("a child flag stays closed without its parent", async () => {
+		const env = posthogEnv({ NODE_ENV: "development", DAVAR_DEV_FLAGS: "ai_shared_openrouter" });
+		expect(await evaluateFlags(null, { env, http: refused })).toEqual(CLOSED_FLAGS);
+	});
+
+	test("an unknown flag fails instead of being dropped", async () => {
+		const env = posthogEnv({ NODE_ENV: "development", DAVAR_DEV_FLAGS: "comentary" });
+		await expect(evaluateFlags(null, { env, http: refused })).rejects.toThrow(
+			"DAVAR_DEV_FLAGS has unknown flags: comentary",
+		);
+	});
+
+	test("staging and production ignore the override and ask PostHog", async () => {
+		for (const nodeEnv of ["test", "staging", "production"]) {
+			clearFlagCache();
+			const asked: string[] = [];
+			const http: ProviderHttp = {
+				async json(url) {
+					asked.push(url);
+					return { flags: {} };
+				},
+			};
+			const env = posthogEnv({ NODE_ENV: nodeEnv, DAVAR_DEV_FLAGS: "all" });
+			expect(await evaluateFlags(null, { env, http })).toEqual(CLOSED_FLAGS);
+			expect(asked).toHaveLength(1);
+		}
+	});
+});

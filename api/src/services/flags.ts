@@ -32,6 +32,18 @@ function flagSet(read: (key: FlagKey) => boolean): FlagSet {
 
 export const CLOSED_FLAGS: FlagSet = flagSet(() => false);
 
+export function parseDevFlags(value: string | undefined): readonly FlagKey[] | null {
+	const raw = value?.trim() ?? "";
+	if (!raw) return null;
+	if (raw === "all") return FLAG_KEYS;
+	const names = raw.split(",").map((part) => part.trim()).filter((part) => part.length > 0);
+	const unknown = names.filter((name) => !(FLAG_KEYS as readonly string[]).includes(name));
+	if (unknown.length > 0) {
+		throw new Error(`DAVAR_DEV_FLAGS has unknown flags: ${unknown.join(", ")}`);
+	}
+	return names as FlagKey[];
+}
+
 const ALLOWED_HOSTS = new Set(["https://us.i.posthog.com", "https://eu.i.posthog.com"]);
 
 interface CacheEntry {
@@ -59,6 +71,10 @@ export async function evaluateFlags(
 	const stub = deps.flags;
 	if (stub) return flagSet((key) => stub[key] === true);
 	const env = deps.env ?? process.env;
+	if ((env.NODE_ENV ?? "development") === "development") {
+		const forced = parseDevFlags(env.DAVAR_DEV_FLAGS);
+		if (forced) return flagSet((key) => forced.includes(key));
+	}
 	const token = (env.POSTHOG_PROJECT_TOKEN ?? "").trim();
 	if (!token) return { ...CLOSED_FLAGS };
 	const host = env.POSTHOG_HOST ?? "https://us.i.posthog.com";

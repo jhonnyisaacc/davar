@@ -120,6 +120,20 @@ describe("environment configuration", () => {
 			expect(() => loadConfig(base({ ...good, DAVAR_DEV_SANDBOX: "1" }))).toThrow(
 				"DAVAR_DEV_SANDBOX is development-only",
 			);
+			expect(() => loadConfig(base({ ...good, DAVAR_DEV_FLAGS: "all" }))).toThrow(
+				"DAVAR_DEV_FLAGS is development-only",
+			);
 		}
+	});
+
+	test("development flag overrides name known flags", () => {
+		const development = { NODE_ENV: "development" };
+		expect(loadConfig(base({ ...development, DAVAR_DEV_FLAGS: "all" })).env).toBe("development");
+		expect(
+			loadConfig(base({ ...development, DAVAR_DEV_FLAGS: "commentary, ai_shared_openrouter" })).env,
+		).toBe("development");
+		expect(() =>
+			loadConfig(base({ ...development, DAVAR_DEV_FLAGS: "commentary,comentary" })),
+		).toThrow("DAVAR_DEV_FLAGS has unknown flags: comentary");
 	});
 });
