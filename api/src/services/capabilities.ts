@@ -26,6 +26,12 @@ export function dailySharedLimit(env: NodeJS.ProcessEnv = process.env): number {
 	return Math.min(1000, Math.max(1, Math.floor(parsed)));
 }
 
+export function userDailySharedLimit(env: NodeJS.ProcessEnv = process.env): number {
+	const parsed = Number(env.SHARED_AI_USER_DAILY_LIMIT ?? "20");
+	if (!Number.isFinite(parsed)) return 20;
+	return Math.min(200, Math.max(1, Math.floor(parsed)));
+}
+
 export async function sharedAvailable(
 	db: DatabaseOrTx,
 	env: NodeJS.ProcessEnv = process.env,
@@ -82,6 +88,7 @@ export async function reserveShared(
 	env: NodeJS.ProcessEnv = process.env,
 ): Promise<void> {
 	await checkRateLimit(db, `shared-ai/user/${userId}`, 3);
+	await checkRateLimit(db, `shared-ai/user-day/${userId}`, userDailySharedLimit(env), 86400);
 	await checkRateLimit(db, "shared-ai/minute", 20);
 	await checkRateLimit(db, "shared-ai/day", dailySharedLimit(env), 86400);
 }
