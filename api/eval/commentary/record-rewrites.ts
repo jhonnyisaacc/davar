@@ -1,8 +1,5 @@
+import { REWRITE_SYSTEM } from "../../src/services/commentaryText.js";
 import { loadQuestions, REWRITES_FILE, type RecordedRewrite, type RecordedRewrites } from "./questions.js";
-
-const REWRITE_SYSTEM = `You turn a user's Bible question into search queries for a Spanish-language Messianic/Hebraic corpus (articles and lesson transcripts by a Messianic teacher).
-The corpus vocabulary: Yehoshua/Yeshua/Mashiaj (not "Jesús" only), Torá, Tanaj, Besorah, Elohim, YHWH/Adonai/HaShem, Aba, Ruaj HaKodesh, Shabat, mitzvot, kashrut, brit (pacto), emunah (fe), jesed (gracia), teshuvá, Shaul (Pablo), Kefa (Pedro), goyim/naciones, Bar Enash / Ben Adam (Hijo del Hombre). Book names in Spanish and Hebrew (Bereshit, Shemot, Vayikrá, Devarim, Mateo, Juan, Romanos, Gálatas, Colosenses, Hechos, Hebreos, Efesios).
-Return JSON {"lang":"es|en|he|...","queries":[...4-6 queries...]}. Each query is 2-6 Spanish words or short quoted phrases. Include the Hebrew/Aramaic transliteration of key terms, and the Spanish name of any cited book and chapter (e.g. "Colosenses 2"). No explanation.`;
 
 const MODEL = process.env.EVAL_REWRITE_MODEL ?? "openai/gpt-oss-120b";
 const ATTEMPTS = 3;

@@ -1,3 +1,5 @@
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { z } from "zod";
 import { parseHostList } from "./hosts.js";
 import { allowedOrigins } from "../services/webOrigins.js";
@@ -18,6 +20,7 @@ export interface ServerConfig {
 	encryptionPrimaryKey: string;
 	encryptionPreviousKeys: string[];
 	encryptionDeterministicKey: string;
+	knowledgeIndexDir: string;
 	port: number;
 }
 
@@ -39,6 +42,7 @@ const rawEnvSchema = z.object({
 	DAVAR_ENCRYPTION_PRIMARY_KEY: z.string().optional(),
 	DAVAR_ENCRYPTION_PREVIOUS_KEYS: z.string().optional(),
 	DAVAR_ENCRYPTION_DETERMINISTIC_KEY: z.string().optional(),
+	KNOWLEDGE_INDEX_DIR: z.string().optional(),
 });
 
 type RawEnv = z.infer<typeof rawEnvSchema>;
@@ -174,6 +178,7 @@ export const serverEnvSchema: z.ZodType<ServerConfig, z.ZodTypeDef, RawEnv> = ra
 			encryptionPreviousKeys: splitList(env.DAVAR_ENCRYPTION_PREVIOUS_KEYS),
 			encryptionDeterministicKey:
 				env.DAVAR_ENCRYPTION_DETERMINISTIC_KEY ?? "davar-local-only-deterministic01",
+			knowledgeIndexDir: present(env.KNOWLEDGE_INDEX_DIR) ? env.KNOWLEDGE_INDEX_DIR : join(tmpdir(), "davar-knowledge"),
 			port,
 		};
 	});

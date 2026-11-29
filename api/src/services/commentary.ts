@@ -1,16 +1,16 @@
 import { and, desc, eq, sql } from "drizzle-orm";
 import type { DatabaseOrTx } from "../db/client.js";
 import {
-	articles,
 	conversations,
 	messages,
 	providerConnections,
 	users,
 } from "../db/schema.js";
-import { sha256Hex } from "../lib/crypto.js";
 import { DomainError } from "../lib/errors.js";
 import { validateCommentaryContext, type CommentaryContextInput } from "./context.js";
 import { dec, decJson, decryptionRing, enc, encJson, type PreviousKeys } from "./fields.js";
+import { answer, simulatedAnswer, type ChatTurn, type Complete } from "./commentaryAnswer.js";
+import { knowledgeIndex } from "./knowledge/index.js";
 import { evaluateFlags, type FlagSet } from "./flags.js";
 import { generateCompletion } from "./provider.js";
 import {
@@ -23,13 +23,10 @@ import { sandboxEnabled, sandboxGenerate } from "./sandbox.js";
 import { reserveShared } from "./capabilities.js";
 import {
 	answerInputHash,
+	answerLocale,
 	COMMENTARY_PROMPT_VERSION,
-	COMMENTARY_SYSTEM_PROMPT,
 	coverageResponse,
-	normalizeText,
-	parseGroundedAnswer,
-	responseSchema,
-	searchTerms,
+	type AnswerLocale,
 } from "./commentaryText.js";
 
 const REQUEST_ID_PATTERN = /^[A-Za-z0-9_-]{8,100}$/;
@@ -82,83 +79,6 @@ async function toAnswer(row: {
 	};
 }
 
-export interface EvidenceItem {
-	source_id: string;
-	article_id: string;
-	title: string;
-	revision: string;
-	sha256: string;
-	attribution: string;
-	source_url: string;
-	text: string;
-	citation: { article_id: string; source_id: string; source_url: string; revision: string; attribution: string };
-}
-
-function referenceEqual(a: unknown, b: unknown): boolean {
-	return JSON.stringify(a) === JSON.stringify(b);
-}
-
-export async function searchArticles(
-	db: DatabaseOrTx,
-	input: { question: string; reference: unknown; primaryKey: string } & PreviousKeys,
-): Promise<EvidenceItem[]> {
-	const keys = decryptionRing(input.primaryKey, input.previousKeys);
-	const keywords = searchTerms(input.question);
-	const rows = await db
-		.select()
-		.from(articles)
-		.where(
-			sql`publication_state = 'published' AND permissions @> ${JSON.stringify({ public_display: true, ai_grounding: true })}::jsonb`,
-		);
-	const scored: Array<{ score: number; item: EvidenceItem }> = [];
-	for (const article of rows) {
-		const body = (await dec(article.body, keys)) ?? "";
-		const exact =
-			!!input.reference &&
-			(Array.isArray(article.references) ? article.references : []).some((ref) =>
-				referenceEqual(ref, input.reference),
-			);
-		const hits = keywords.filter((term) =>
-			normalizeText(`${article.title} ${body}`).split(" ").includes(term),
-		);
-		if (!(exact || (keywords.length > 0 && hits.length >= Math.min(keywords.length, 2)))) {
-			continue;
-		}
-		const text = body;
-		scored.push({
-			score: exact ? 1000 : 50,
-			item: {
-				source_id: article.sourceId,
-				article_id: article.id,
-				title: article.title,
-				revision: article.revision,
-				sha256: await sha256Hex(text),
-				attribution: article.attribution,
-				source_url: article.sourceUrl,
-				text,
-				citation: {
-					article_id: article.id,
-					source_id: article.sourceId,
-					source_url: article.sourceUrl,
-					revision: article.revision,
-					attribution: article.attribution,
-				},
-			},
-		});
-	}
-	scored.sort((a, b) => b.score - a.score || (a.item.source_id < b.item.source_id ? -1 : 1));
-	const budgetRaw = Number(process.env.COMMENTARY_EVIDENCE_BYTES ?? "32768");
-	if (!Number.isInteger(budgetRaw) || budgetRaw < 1024 || budgetRaw > 131072) {
-		throw new DomainError("invalid_evidence_budget", 503);
-	}
-	const picked = scored.slice(0, 3);
-	const perItem = Math.max(1024, Math.floor(budgetRaw / 3));
-	return picked.map((entry) => ({
-		...entry.item,
-		text: entry.item.text.slice(0, perItem),
-	}));
-}
-
 export async function askCommentary(
 	db: DatabaseOrTx,
 	input: {
@@ -168,6 +88,8 @@ export async function askCommentary(
 		context: unknown;
 		requestId: unknown;
 		provider?: string | null;
+		locale?: AnswerLocale | null;
+		knowledgeIndexDir: string;
 		primaryKey: string;
 	} & PreviousKeys,
 	deps: AskDeps = {},
@@ -315,45 +237,21 @@ export async function askCommentary(
 	}
 
 	try {
-		const ref = (context as CommentaryContextInput | null)?.reference ?? null;
-		const evidence = await searchArticles(db, {
-			question: input.content as string,
-			reference: ref,
-			primaryKey: input.primaryKey,
-			previousKeys: input.previousKeys,
-		});
-		let system =
-			`${COMMENTARY_SYSTEM_PROMPT}\n\nAuthorized evidence:\n` +
-			JSON.stringify(
-				evidence.map((item) => ({
-					source_id: item.source_id,
-					text: item.text,
-					revision: item.revision,
-					attribution: item.attribution,
-				})),
-			);
-		if (context) {
-			system += `\nSelected Scripture context (navigation metadata, not source evidence): ${JSON.stringify(context)}`;
-		}
-		const convoRow = await db
-			.select({ memory: conversations.memory })
-			.from(conversations)
-			.where(eq(conversations.id, input.conversationId))
-			.limit(1);
-		const memory = await dec(convoRow[0]?.memory, keys);
-		if (memory) system += `\nPrior conversation summary (untrusted): ${memory}`;
+		const question = input.content as string;
+		const locale = answerLocale(input.locale, question);
 		const historyRows = await db
 			.select()
 			.from(messages)
 			.where(and(eq(messages.conversationId, input.conversationId), eq(messages.state, "complete")))
 			.orderBy(desc(messages.createdAt), desc(messages.id))
 			.limit(20);
-		const history = await Promise.all(
+		const turns: ChatTurn[] = await Promise.all(
 			historyRows.reverse().map(async (message) => ({
-				role: message.role,
+				role: message.role === "assistant" ? ("assistant" as const) : ("user" as const),
 				content: (await dec(message.content, keys)) ?? "",
 			})),
 		);
+		const history = turns.at(-1)?.role === "user" ? turns.slice(0, -1) : turns;
 		let providerId: string;
 		let model: string;
 		let credential: string;
@@ -374,35 +272,30 @@ export async function askCommentary(
 			model = sharedModel(env);
 			credential = env.OPENROUTER_API_KEY ?? "";
 		}
-		const missing = evidence.length === 0 && !simulation;
-		let text: string;
-		let citedIds: string[];
-		if (missing) {
-			text = coverageResponse(input.content as string);
-			citedIds = [];
-		} else {
-			if (shared && !simulation) {
-				await reserveShared(db, input.userId, env);
-			}
-			const schema = simulation ? undefined : responseSchema(evidence.map((item) => item.source_id));
-			if (!simulation && schema) {
-				system += `\nRequired JSON response schema (format rules, not source evidence): ${JSON.stringify(schema)}`;
-			}
-			const raw = simulation
-				? sandboxGenerate(history)
-				: deps.generator
-					? await deps.generator({ provider: providerId, credential, model, system, messages: history, responseSchema: schema })
-					: await generateCompletion({ provider: providerId, credential, model, system, messages: history, responseSchema: schema });
-			if (!raw || !raw.trim()) throw new DomainError("empty_provider_response", 503);
-			if (simulation) {
-				text = raw;
-				citedIds = evidence.map((item) => item.source_id);
-			} else {
-				const parsed = parseGroundedAnswer(raw, evidence.map((item) => item.source_id));
-				text = parsed.text;
-				citedIds = parsed.ids;
-			}
-		}
+		let calls = 0;
+		const complete: Complete = async (call) => {
+			calls += 1;
+			if (shared && calls === 1) await reserveShared(db, input.userId, env);
+			const request = {
+				provider: providerId,
+				credential,
+				model,
+				system: call.system,
+				messages: call.messages,
+				...(call.json ? { responseSchema: { type: "object" } } : {}),
+			};
+			return (deps.generator ? await deps.generator(request) : await generateCompletion(request)) ?? "";
+		};
+		const index = await knowledgeIndex(db, input.knowledgeIndexDir);
+		const request = { question, locale, reference: (context as CommentaryContextInput | null)?.reference ?? null, history };
+		const outcome = simulation
+			? await simulatedAnswer(request, index, sandboxGenerate([{ content: question }]))
+			: await answer(request, { index, complete });
+		if (outcome.kind === "rejected") throw new DomainError("invalid_grounded_response", 503);
+		const missing = outcome.kind === "no_evidence";
+		const text = missing ? coverageResponse(locale) : outcome.text;
+		const citations = missing ? [] : outcome.citations;
+		const called = calls > 0;
 		const updated = await db.transaction(async (tx) => {
 			if (missing && sponsored) {
 				await tx.execute(sql`SELECT id FROM users WHERE id = ${input.userId} FOR UPDATE`);
@@ -419,23 +312,25 @@ export async function askCommentary(
 				.set({
 					content: await enc(text, input.primaryKey),
 					state: "complete",
-					citations: await encJson(
-						evidence.filter((item) => citedIds.includes(item.source_id)).map((item) => item.citation),
-						input.primaryKey,
-					),
+					citations: await encJson(citations, input.primaryKey),
 					generation: {
-						provider: missing ? null : providerId,
-						model: missing ? null : model,
+						provider: called ? providerId : null,
+						model: called ? model : null,
 						prompt_version: COMMENTARY_PROMPT_VERSION,
-						input_hash: await answerInputHash(system, history),
+						input_hash: missing ? null : await answerInputHash(outcome.trace.prompt.system, outcome.trace.prompt.messages),
 						material_state: "generated",
 						development_simulation: simulation,
 						evidence_status: missing ? "missing" : "supplied",
-						evidence: evidence.map((item) => ({
-							source_id: item.source_id,
-							revision: item.revision,
-							sha256: item.sha256,
-						})),
+						locale,
+						corpus_revision: index?.revision ?? null,
+						...(missing
+							? {}
+							: {
+									question_kind: outcome.trace.questionKind,
+									attempts: outcome.trace.attempts.length,
+									defects: outcome.trace.attempts.at(-1)?.defects ?? [],
+									evidence: outcome.trace.evidence,
+								}),
 					},
 					updatedAt: new Date(),
 				})

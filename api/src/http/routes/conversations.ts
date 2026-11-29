@@ -6,6 +6,7 @@ import { DomainError } from "../../lib/errors.js";
 import { decryptionKeys } from "../../lib/config.js";
 import { dec, decJson, enc } from "../../services/fields.js";
 import { askCommentary, type AnswerShape } from "../../services/commentary.js";
+import { ANSWER_LOCALES } from "../../services/commentaryText.js";
 import { checkRateLimit } from "../../services/rateLimit.js";
 import { productCapabilities } from "../../services/capabilities.js";
 import { requireFlag } from "../../services/flags.js";
@@ -23,6 +24,7 @@ const messageSchema = z.object({
 	context: z.unknown().optional().nullable(),
 	request_id: z.unknown(),
 	provider: z.string().optional().nullable(),
+	locale: z.enum(ANSWER_LOCALES).optional().nullable(),
 });
 
 function messageShape(answer: AnswerShape) {
@@ -155,6 +157,8 @@ conversationRoutes.post("/conversations/:id/messages", async (c) => {
 			context: body.context ?? null,
 			requestId: body.request_id,
 			provider: body.provider,
+			locale: body.locale,
+			knowledgeIndexDir: config.knowledgeIndexDir,
 			primaryKey: config.encryptionPrimaryKey,
 			previousKeys: config.encryptionPreviousKeys,
 		},
