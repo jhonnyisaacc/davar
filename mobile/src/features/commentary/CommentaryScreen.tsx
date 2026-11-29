@@ -40,7 +40,7 @@ import {
 import { useTranslation } from "@/src/i18n/useTranslation";
 import { useAppStore, type AppState } from "@/src/store/useAppStore";
 import { ProviderConnections } from "./ProviderConnections";
-import { commentaryCitationLabel } from "@davar/shared/commentaryCitations";
+import { citationMarksLeftToRight, commentaryCitationLabel } from "@davar/shared/commentaryCitations";
 import { destinationOpen } from "@davar/shared/destinations";
 import { productApi, useSession } from "../account/session";
 import { useCommentaryContext } from "./context";
@@ -458,7 +458,7 @@ function CommentaryScreen() {
 											writingDirection: rtl ? "rtl" : "ltr",
 										}}
 									>
-										{message.content}
+										{citationMarksLeftToRight(message.content)}
 									</Text>
 									{message.citations?.map((source, index) => (
 										<Pressable

@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { commentaryCitationLabel } from "@davar/shared/commentaryCitations";
+import { citationMarksLeftToRight, commentaryCitationLabel } from "@davar/shared/commentaryCitations";
 
 test("Shaul citations support source titles and sections without article IDs", () => {
 	expect(
@@ -39,4 +39,11 @@ test("transcript citations name the video, the channel and the moment", () => {
 			start_seconds: 3725,
 		}),
 	).toBe("Clase sobre el Shabat — Somos El Cuerpo del Mesías · 1:02:05");
+});
+
+test("citation marks after Hebrew text keep their place in left-to-right order", () => {
+	expect(citationMarksLeftToRight("the glory of יהוה [3]. Next [1][2]")).toBe(
+		"the glory of יהוה ‎[3]. Next ‎[1]‎[2]",
+	);
+	expect(citationMarksLeftToRight(citationMarksLeftToRight("text [1]"))).toBe("text ‎[1]");
 });

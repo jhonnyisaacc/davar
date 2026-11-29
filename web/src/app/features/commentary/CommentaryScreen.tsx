@@ -8,7 +8,7 @@ import {
 } from "../../hooks/useProductCapabilities";
 import { useTranslation } from "../../hooks/useTranslation";
 import type { ProductCapabilities } from "@davar/shared/productCapabilities";
-import { commentaryCitationLabel } from "@davar/shared/commentaryCitations";
+import { citationMarksLeftToRight, commentaryCitationLabel } from "@davar/shared/commentaryCitations";
 import type {
 	Account,
 	Article,
@@ -408,10 +408,11 @@ function CommentaryWorkspace({
 					{conversation?.messages.map((message) => (
 						<NeumorphCard key={message.id} className="p-6 space-y-2">
 							<p>{message.role}</p>
-							<p className="whitespace-pre-wrap">{message.content}</p>
+							<p dir="auto" className="whitespace-pre-wrap">{citationMarksLeftToRight(message.content)}</p>
 							{message.citations?.map((c, index) => (
 								<a
 									key={index}
+									dir="auto"
 									className="block text-sm leading-relaxed text-[var(--accent-deep)] underline underline-offset-2"
 									href={c.source_url}
 									target="_blank"
@@ -427,6 +428,7 @@ function CommentaryWorkspace({
 						"Send",
 						() =>
 							void run(async () => {
+								setError("");
 								try {
 									const id =
 										conversation?.id ||

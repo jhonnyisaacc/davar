@@ -21,3 +21,7 @@ export function commentaryCitationLabel(citation: Citation): string {
 		.filter(Boolean)
 		.join(" — ");
 }
+
+export function citationMarksLeftToRight(text: string): string {
+	return text.replace(/‎?\[(\d+)\]/g, "‎[$1]");
+}
