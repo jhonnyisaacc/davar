@@ -295,7 +295,7 @@ export async function askCommentary(
 		const missing = outcome.kind === "no_evidence";
 		const text = missing ? coverageResponse(locale) : outcome.text;
 		const citations = missing ? [] : outcome.citations;
-		const called = calls > 0;
+		const called = calls > 0 || simulation;
 		const updated = await db.transaction(async (tx) => {
 			if (missing && sponsored) {
 				await tx.execute(sql`SELECT id FROM users WHERE id = ${input.userId} FOR UPDATE`);

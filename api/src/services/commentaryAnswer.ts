@@ -74,7 +74,7 @@ export type AnswerOutcome =
 	| { kind: "answered"; text: string; citations: Citation[]; trace: AnswerTrace }
 	| { kind: "rejected"; trace: AnswerTrace };
 
-export function hardFailure(check: AnswerCheck): boolean {
+function hardFailure(check: AnswerCheck): boolean {
 	return check.defects.some((defect) => HARD_DEFECTS.has(defect));
 }
 
