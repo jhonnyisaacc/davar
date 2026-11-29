@@ -15,6 +15,7 @@
 		"import:articles": "bun ./src/jobs/import-articles.ts",
 		"import:observations": "bun ./src/jobs/import-observations.ts",
 		"import:knowledge": "bun ./src/jobs/import-knowledge.ts",
+		"setup:commentary": "bun run db:migrate && APPLY=1 bun run import:knowledge",
 		"eval:commentary": "bun ./eval/commentary/run.ts",
 		"eval:commentary:record": "bun ./eval/commentary/record-rewrites.ts",
 		"eval:commentary:answers": "bun ./eval/commentary/answers.ts",
