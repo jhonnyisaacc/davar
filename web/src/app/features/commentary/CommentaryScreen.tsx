@@ -409,15 +409,15 @@ function CommentaryWorkspace({
 						<NeumorphCard key={message.id} className="p-6 space-y-2">
 							<p>{message.role}</p>
 							<p className="whitespace-pre-wrap">{message.content}</p>
-							{message.citations?.map((c) => (
+							{message.citations?.map((c, index) => (
 								<a
-									key={c.source_id}
+									key={index}
 									className="block text-sm leading-relaxed text-[var(--accent-deep)] underline underline-offset-2"
 									href={c.source_url}
 									target="_blank"
 									rel="noreferrer"
 								>
-									{commentaryCitationLabel(c)}
+									{`[${index + 1}] ${commentaryCitationLabel(c)}`}
 								</a>
 							))}
 						</NeumorphCard>
@@ -445,6 +445,7 @@ function CommentaryWorkspace({
 											content: prompt,
 											context,
 											request_id: crypto.randomUUID(),
+											locale: language,
 										},
 									});
 									setConversation(

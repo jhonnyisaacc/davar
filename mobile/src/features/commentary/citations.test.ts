@@ -25,3 +25,18 @@ test("existing article citations keep their attribution label", () => {
 		}),
 	).toBe("Original author");
 });
+
+test("transcript citations name the video, the channel and the moment", () => {
+	expect(
+		commentaryCitationLabel({
+			kind: "transcript",
+			source_id: "youtube:abc",
+			source_url: "https://www.youtube.com/watch?v=abc&t=3725s",
+			revision: "rev",
+			attribution: "Channel — video lesson (automatic transcript)",
+			title: "Clase sobre el Shabat",
+			channel: "Somos El Cuerpo del Mesías",
+			start_seconds: 3725,
+		}),
+	).toBe("Clase sobre el Shabat — Somos El Cuerpo del Mesías · 1:02:05");
+});
