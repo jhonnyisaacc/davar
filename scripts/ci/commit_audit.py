@@ -11,8 +11,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from commit_message import trailer_lines
 
-OWNER_NAME = "jhonnyisaacc"
-OWNER_EMAIL = "60485595+jhonnyisaacc@users.noreply.github.com"
+OWNER_NAME = "heyjonyyy"
+OWNER_EMAIL = "60485595+heyjonyyy@users.noreply.github.com"
 # GitHub squash-merge records the account display name, not user.name.
 OWNER_NAMES = frozenset({OWNER_NAME, "Jhonny"})
 LOG_FORMAT = "%H%x1f%G?%x1f%an%x1f%ae%x1f%B"
