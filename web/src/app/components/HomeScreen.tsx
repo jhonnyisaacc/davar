@@ -1,19 +1,14 @@
 import {
-	Bug,
 	FileText,
-	Heart,
-	Info,
 	MessageCircle,
 	Shield,
 } from "lucide-react";
-import { FaGithub } from "react-icons/fa";
-import { getSupportTelegramUrl, useTranslation } from "../hooks/useTranslation";
+import { useTranslation } from "../hooks/useTranslation";
 import { PlayStoreBadge } from "./PlayStoreBadge";
 
 interface HomeScreenProps {
 	language: "en" | "es" | "he";
 	onFeaturesClick: () => void;
-	onDonateClick: () => void;
 }
 
 const ATTRIBUTION_URL = /(https?:\/\/[^\s]+|www\.[^\s]+)/g;
@@ -51,7 +46,6 @@ export function linkifyAttribution(text: string) {
 export function HomeScreen({
 	language,
 	onFeaturesClick,
-	onDonateClick,
 }: HomeScreenProps) {
 	const { t } = useTranslation(language);
 	const sourceItems = [
@@ -100,25 +94,7 @@ export function HomeScreen({
 		{
 			label: t("home.aboutItems.support"),
 			Icon: MessageCircle,
-			href: getSupportTelegramUrl(language),
-			target: "_blank",
-		},
-		{
-			label: t("home.aboutItems.bug"),
-			Icon: Bug,
-			href: "https://github.com/jhonnyisaacc/davar/issues/new",
-			target: "_blank",
-		},
-		{
-			label: t("home.aboutItems.github"),
-			Icon: FaGithub,
-			href: "https://github.com/jhonnyisaacc/davar",
-			target: "_blank",
-		},
-		{
-			label: t("home.aboutItems.feedback"),
-			Icon: Info,
-			href: "/feedback",
+			href: "/support",
 		},
 	];
 
@@ -179,24 +155,6 @@ export function HomeScreen({
 						{t("navigation.features")}
 					</span>
 				</button>
-
-				<button
-					type="button"
-					onClick={onDonateClick}
-					className="flex items-center gap-2 rounded-full px-4 py-2 transition-all hover:scale-[1.02] active:scale-[0.98]"
-					style={{
-						fontFamily: "'Inter', sans-serif",
-						backgroundColor: "var(--accent-darker)",
-						color: "#faf4e6",
-						boxShadow: "4px 4px 10px var(--neomorph-shadow-dark)",
-					}}
-					aria-label={t("navigation.donate")}
-				>
-					<Heart className="w-3.5 h-3.5" />
-					<span className="text-[11px] tracking-[0.2em] uppercase">
-						{t("navigation.donate")}
-					</span>
-				</button>
 			</div>
 
 			<div className="min-h-[30vh] flex items-center justify-center">
@@ -209,10 +167,6 @@ export function HomeScreen({
 							<a
 								key={item.label}
 								href={item.href}
-								{...(item.target && {
-									target: item.target,
-									rel: "noopener noreferrer",
-								})}
 								className="flex items-center justify-center gap-2 text-sm text-[var(--text-primary)] hover:text-[var(--text-secondary-muted)]"
 							>
 								<item.Icon className="w-4 h-4 text-[var(--copper-highlight)]" />

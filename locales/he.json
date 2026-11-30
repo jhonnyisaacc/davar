@@ -36,7 +36,6 @@
     "nextVerse": "פסוק הבא",
     "openFeatures": "פתח תכונות",
     "features": "תכונות",
-    "donate": "תרומה",
     "openSettings": "פתח הגדרות",
     "chapterShort": "פרק",
     "verseShort": "פס",
@@ -155,11 +154,9 @@
       "title": "אודות דבר",
       "textSources": "מקורות הטקסטים",
       "commentarySources": "מקורות הפרשנות",
-      "donate": "תרומה",
       "terms": "תנאי שימוש",
       "privacy": "פרטיות",
-      "support": "תמיכה",
-      "github": "GitHub"
+      "support": "תמיכה"
     }
   },
   "home": {
@@ -197,10 +194,6 @@
         "dss": "מגילות ים המלח"
       }
     },
-    "donate": {
-      "title": "תרומה",
-      "subtitle": "תמיכה בפיתוח דבר"
-    },
     "sourcesTitle": "מקורות",
     "sources": {
       "hebrewTextLabel": "טקסט עברי",
@@ -232,10 +225,7 @@
       "legal": "משפטי",
       "terms": "תנאים",
       "privacy": "פרטיות",
-      "support": "תמיכה",
-      "bug": "באג",
-      "github": "GitHub",
-      "feedback": "משוב"
+      "support": "תמיכה"
     },
     "about": {
       "title": "אודות",
@@ -244,27 +234,9 @@
         "terms": "תנאים",
         "privacy": "פרטיות",
         "support": "תמיכה",
-        "bug": "באג",
-        "github": "GitHub",
-        "feedback": "משוב",
         "sources": "מקורות"
       }
     }
-  },
-  "donate": {
-    "intro": "דבר זמין לקריאה בחינם, בלי פרסומות. אם הוא משרת את הלימוד שלך, אפשר לעזור לו להמשיך.",
-    "kofi": "תמוך בי ב-Ko-fi",
-    "kofiName": "Ko-fi",
-    "kofiDetail": "חד-פעמי או חודשי",
-    "give": "תרומה",
-    "monthly": "חודשי",
-    "sponsor": "חסות",
-    "otherWays": "דרכי תרומה נוספות",
-    "ask": "שאלה",
-    "alsoOnAndroid": "גם באנדרואיד",
-    "githubSponsor": "GitHub Sponsors",
-    "contactPrefix": "אם תרצה לדעת על דרכי תרומה נוספות, אפשר ליצור איתי קשר ב",
-    "telegramLabel": "טלגרם"
   },
   "features": {
     "title": "רעיונות",
@@ -278,9 +250,7 @@
       "search anything (latin characters or hebrew)",
       "septuagint",
       "greek εὐαγγέλιον"
-    ],
-    "openSourceNote": "זהו פרויקט קוד פתוח, נשמח לתרומות ולשיתוף פעולה עם הכישורים או הרעיונות שלך",
-    "repositoryLabel": "davar"
+    ]
   },
   "errors": {
     "uiFallbackTitle": "משהו השתבש",
@@ -385,10 +355,6 @@
     "title": "סימניות",
     "emptyState": "שמור פסוקים כדי לחזור אליהם כאן."
   },
-  "feedback": {
-    "telegramReminder": "לתגובות ומשוב, כתבו לי בטלגרם:",
-    "telegramLink": "כתבו לי בטלגרם"
-  },
   "tabs": {
     "home": "בית",
     "verse": "פסוק",
@@ -492,11 +458,8 @@
     "description": "צריכים עזרה או רוצים לשתף משוב? צרו קשר.",
     "emailLabel": "דואר אלקטרוני",
     "emailAction": "פנייה לתמיכה במייל",
-    "creator": "יצירת קשר עם המפתח",
-    "telegramAction": "פתיחת Telegram",
     "copyAddress": "העתקת הכתובת",
-    "copied": "הועתק",
-    "telegramLead": "מעדיפים צ'אט? כתבו למפתח בטלגרם"
+    "copied": "הועתק"
   },
   "commentarySources": {
     "description": "פרשנות שפורסמה וקישורים למקורות המקוריים.",

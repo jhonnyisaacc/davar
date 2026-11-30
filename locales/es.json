@@ -36,7 +36,6 @@
     "nextVerse": "Siguiente versículo",
     "openFeatures": "Abrir funciones",
     "features": "Funciones",
-    "donate": "Donar",
     "openSettings": "Abrir ajustes",
     "chapterShort": "CAP",
     "verseShort": "VER",
@@ -155,11 +154,9 @@
       "title": "Acerca de Davar",
       "textSources": "Fuentes de los textos",
       "commentarySources": "Fuentes de comentarios",
-      "donate": "Donar",
       "terms": "Términos",
       "privacy": "Privacidad",
-      "support": "Soporte",
-      "github": "GitHub"
+      "support": "Soporte"
     }
   },
   "home": {
@@ -197,10 +194,6 @@
         "dss": "Rollos del Mar Muerto"
       }
     },
-    "donate": {
-      "title": "Donar",
-      "subtitle": "Apoya el desarrollo de Davar"
-    },
     "sourcesTitle": "Fuentes",
     "sources": {
       "hebrewTextLabel": "Texto hebreo",
@@ -232,10 +225,7 @@
       "legal": "Legal",
       "terms": "Términos",
       "privacy": "Privacidad",
-      "support": "Soporte",
-      "bug": "Bug",
-      "github": "GitHub",
-      "feedback": "Comentarios"
+      "support": "Soporte"
     },
     "about": {
       "title": "Acerca de",
@@ -244,27 +234,9 @@
         "terms": "Términos",
         "privacy": "Privacidad",
         "support": "Soporte",
-        "bug": "Bug",
-        "github": "GitHub",
-        "feedback": "Comentarios",
         "sources": "Fuentes"
       }
     }
-  },
-  "donate": {
-    "intro": "Davar es gratis para leer, sin anuncios. Si te ayuda a estudiar, puedes ayudar a que siga.",
-    "kofi": "Apóyame en Ko-fi",
-    "kofiName": "Ko-fi",
-    "kofiDetail": "Única o mensual",
-    "give": "Dar",
-    "monthly": "Mensual",
-    "sponsor": "Patrocinar",
-    "otherWays": "Otras formas de donar",
-    "ask": "Preguntar",
-    "alsoOnAndroid": "También en Android",
-    "githubSponsor": "GitHub Sponsors",
-    "contactPrefix": "si quieres conocer otros métodos para donar por favor contáctame en",
-    "telegramLabel": "telegram"
   },
   "features": {
     "title": "Ideas",
@@ -278,9 +250,7 @@
       "search anything (latin characters or hebrew)",
       "septuagint",
       "greek εὐαγγέλιον"
-    ],
-    "openSourceNote": "este es un proyecto de código abierto, contribuye y colabora con tus habilidades o ideas",
-    "repositoryLabel": "davar"
+    ]
   },
   "errors": {
     "uiFallbackTitle": "Algo salió mal",
@@ -385,10 +355,6 @@
     "title": "Marcadores",
     "emptyState": "Guarda versículos para revisarlos aquí."
   },
-  "feedback": {
-    "telegramReminder": "Para comentarios y sugerencias, escríbeme por Telegram:",
-    "telegramLink": "Escríbeme por Telegram"
-  },
   "tabs": {
     "home": "Inicio",
     "verse": "Versículo",
@@ -492,11 +458,8 @@
     "description": "¿Necesitas ayuda o quieres compartir comentarios? Contáctanos.",
     "emailLabel": "Correo electrónico",
     "emailAction": "Escribir a soporte",
-    "creator": "Contactar al desarrollador",
-    "telegramAction": "Abrir Telegram",
     "copyAddress": "Copiar dirección",
-    "copied": "Copiada",
-    "telegramLead": "¿Prefieres el chat? Escribe al desarrollador en Telegram"
+    "copied": "Copiada"
   },
   "commentarySources": {
     "description": "Comentarios publicados y enlaces a las fuentes originales.",

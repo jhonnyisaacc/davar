@@ -122,7 +122,7 @@ export function useReaderRoute({
 				handleOpenScreen(route.screen);
 			} else {
 				if (
-					["terms", "privacy", "feedback"].includes(currentScreenRef.current)
+					["terms", "privacy"].includes(currentScreenRef.current)
 				) {
 					setCurrentScreen("home");
 				} else {

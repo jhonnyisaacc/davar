@@ -11,11 +11,9 @@ export const DESTINATIONS = [
   { id: "sources", path: "/sources" },
   { id: "commentarySources", path: "/commentary-sources" },
   { id: "support", path: "/support" },
-  { id: "donate", path: "/donate" },
   { id: "features", path: "/features" },
   { id: "terms", path: "/terms" },
   { id: "privacy", path: "/privacy" },
-  { id: "feedback", path: "/feedback" },
   { id: "notFound", path: "/" },
   { id: "connectionError", path: "/" },
 ] as const;

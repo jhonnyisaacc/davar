@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Alert,
-  Linking,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -34,10 +33,7 @@ import {
   saveCodepushCount,
   saveLastSeenUpdateId,
 } from "@/src/services/storage";
-import {
-  useTranslation,
-  getSupportTelegramUrl,
-} from "@/src/i18n/useTranslation";
+import { useTranslation } from "@/src/i18n/useTranslation";
 import { GreekAttribution } from "@/src/components/GreekAttribution";
 
 const destinationPath = <T extends DestinationId>(id: T) =>
@@ -135,9 +131,6 @@ const createStyles = (colors: ReturnType<typeof getColors>) =>
     },
     actionPrimary: {
       backgroundColor: colors.secondary,
-    },
-    actionSecondary: {
-      backgroundColor: colors.primaryDarker,
     },
     actionTitle: {
       fontFamily: typography.families.latinUIBold,
@@ -315,16 +308,6 @@ export default function HomeScreen() {
     };
   }, []);
 
-  const openUrlSafely = async (url: string) => {
-    try {
-      const can = await Linking.canOpenURL(url);
-      if (can) await Linking.openURL(url);
-      else console.warn("Can't open URL:", url);
-    } catch (err) {
-      console.error("Failed to open URL:", err);
-    }
-  };
-
   // Compute subtitle text based on offline status
   const subtitleText = useMemo(() => {
     if (offlineStatus === "downloading") {
@@ -497,42 +480,6 @@ export default function HomeScreen() {
             </View>
           </Pressable>
 
-          <Pressable
-            style={({ pressed }) => [
-              styles.actionCard,
-              styles.actionSecondary,
-              pressed && styles.downloadRowPressed,
-            ]}
-            onPress={() => router.push(destinationPath("donate"))}
-          >
-            <View>
-              <Text
-                style={[
-                  styles.actionTitle,
-                  themeMode === "dark" && styles.actionTitleDark,
-                ]}
-              >
-                {t("home.donate.title")}
-              </Text>
-              <Text
-                style={[
-                  styles.actionSubtitle,
-                  themeMode === "dark" && styles.actionSubtitleDark,
-                ]}
-              >
-                {t("home.donate.subtitle")}
-              </Text>
-            </View>
-            <AppIcon
-              name="favorite"
-              size={24}
-              color={
-                themeMode === "dark"
-                  ? styles.actionIconDark.color
-                  : styles.actionIcon.color
-              }
-            />
-          </Pressable>
 
           <View style={styles.aboutCard}>
             <Text style={styles.aboutTitle}>{t("home.about.title")}</Text>
@@ -557,28 +504,7 @@ export default function HomeScreen() {
                   {
                     label: t("home.about.items.support"),
                     icon: "chat",
-                    onPress: () =>
-                      void openUrlSafely(getSupportTelegramUrl(language)),
-                  },
-                  {
-                    label: t("home.about.items.bug"),
-                    icon: "bug",
-                    onPress: () =>
-                      void openUrlSafely(
-                        "https://github.com/jhonnyisaacc/davar/issues/new",
-                      ),
-                  },
-                  {
-                    label: t("home.about.items.github"),
-                    icon: "github",
-                    onPress: () =>
-                      void openUrlSafely("https://github.com/jhonnyisaacc/davar"),
-                  },
-                  {
-                    label: t("home.about.items.feedback"),
-                    icon: "feedback",
-                    onPress: () =>
-                      void openUrlSafely(getSupportTelegramUrl(language)),
+                    onPress: () => router.push(destinationPath("support")),
                   },
                 ] as { label: string; icon: IconKey; onPress?: () => void }[]
               ).map((item) => (
