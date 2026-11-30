@@ -41,8 +41,6 @@ describe("route state", () => {
       ["/home", "home"],
       ["/terms", "terms"],
       ["/privacy", "privacy"],
-      ["/feedback", "feedback"],
-      ["/donate", "donate"],
       ["/features", "features"],
       ["/settings", "settings"],
       ["/sources", "sources"],

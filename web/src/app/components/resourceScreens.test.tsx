@@ -4,10 +4,9 @@ import { translate } from "../hooks/useTranslation";
 import { productApi } from "../services/productApi";
 import { installTestDom } from "../testDom";
 import { CommentarySourcesScreen } from "./CommentarySourcesScreen";
-import { DonationPage } from "./DonationPage";
 import { SupportScreen } from "./SupportScreen";
 
-installTestDom("http://localhost:5300/donate");
+installTestDom("http://localhost:5300/support");
 const { cleanup, render } = await import("@testing-library/react");
 
 let request: Mock<typeof productApi.request> | null = null;
@@ -29,38 +28,10 @@ const article: Article = {
 	revision: "1",
 };
 
-test("donate is a flat list of giving links", () => {
-	const ui = render(<DonationPage language="en" onBack={() => {}} />);
-	expect(ui.getByRole("heading", { name: "Donate" })).toBeTruthy();
-	expect(
-		ui.getByText(
-			"Davar is free to read, without ads. If it serves your study, you can help keep it going.",
-		),
-	).toBeTruthy();
-	expect(ui.getByRole("link", { name: /Ko-fi/ }).getAttribute("href")).toBe(
-		"https://ko-fi.com/jhonnyisaacc",
-	);
-	expect(
-		ui.getByRole("link", { name: /GitHub Sponsors/ }).getAttribute("href"),
-	).toBe("https://github.com/sponsors/jhonnyisaacc");
-	expect(
-		ui.getByRole("link", { name: /@jhonnyisaacc/ }).getAttribute("href"),
-	).toBe("https://t.me/jhonnyisaacc");
-	expect(
-		ui
-			.getByRole("link", { name: "Get it on Google Play" })
-			.getAttribute("href"),
-	).toBe("https://play.google.com/store/apps/details?id=bible.davar");
-	expect(ui.container.querySelector("#kofi-inline-container")).toBeNull();
-});
-
 test("resource copy is translated in Spanish and Hebrew", () => {
 	for (const language of ["es", "he"] as const) {
 		for (const key of [
-			"donate.intro",
-			"donate.give",
 			"support.copyAddress",
-			"support.telegramLead",
 			"commentarySources.open",
 			"commentarySources.read",
 		]) {
@@ -69,7 +40,7 @@ test("resource copy is translated in Spanish and Hebrew", () => {
 	}
 });
 
-test("support focuses the email and keeps telegram quiet", async () => {
+test("support offers email as the only contact", async () => {
 	const ui = render(<SupportScreen language="en" onBack={() => {}} />);
 	expect(ui.getByRole("heading", { name: "Support" })).toBeTruthy();
 	expect(ui.getByText("hi@davar.bible")).toBeTruthy();
@@ -98,11 +69,8 @@ test("support focuses the email and keeps telegram quiet", async () => {
 	fallback.getByRole("button", { name: "Copy address" }).click();
 	expect(await fallback.findByRole("button", { name: "Copied" })).toBeTruthy();
 	expect(
-		ui.getByText("Prefer chat? Message the developer on Telegram"),
-	).toBeTruthy();
-	expect(
-		ui.getByRole("link", { name: "@jhonnyisaacc" }).getAttribute("href"),
-	).toBe("https://t.me/jhonnyisaacc");
+		ui.getAllByRole("link").map((link) => link.getAttribute("href")),
+	).toEqual(["mailto:hi@davar.bible"]);
 });
 
 test("commentary lists the source and a published article", async () => {

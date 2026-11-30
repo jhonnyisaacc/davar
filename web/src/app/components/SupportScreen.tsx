@@ -1,9 +1,4 @@
-import {
-	CREATOR_TELEGRAM_HANDLE,
-	CREATOR_TELEGRAM_URL,
-	SUPPORT_EMAIL,
-} from "@davar/shared/settingsResources";
-import { Send } from "lucide-react";
+import { SUPPORT_EMAIL } from "@davar/shared/settingsResources";
 import { useState } from "react";
 import { type AppLanguage, useTranslation } from "../hooks/useTranslation";
 import { ResourcePage } from "./ResourcePage";
@@ -83,22 +78,6 @@ export function SupportScreen({
 						{copied ? t("support.copied") : t("support.copyAddress")}
 					</button>
 				</div>
-			</div>
-			<div className="h-px bg-[var(--border)]" />
-			<div className="flex flex-wrap items-center gap-2.5 py-6">
-				<Send size={16} className="shrink-0 text-[var(--text-secondary)]" />
-				<p className="text-sm text-[var(--text-secondary)]">
-					{t("support.telegramLead")}
-				</p>
-				<a
-					href={CREATOR_TELEGRAM_URL}
-					target="_blank"
-					rel="noopener noreferrer"
-					dir="ltr"
-					className="text-sm font-medium text-[var(--accent-deep)]"
-				>
-					{CREATOR_TELEGRAM_HANDLE}
-				</a>
 			</div>
 		</ResourcePage>
 	);

@@ -96,7 +96,3 @@ export const useTranslation = (language: AppLanguage) => {
 		isRTL: language === "he",
 	};
 };
-
-export const getSupportTelegramUrl = (_language: AppLanguage): string => {
-	return "https://t.me/jhonnyisaacc";
-};

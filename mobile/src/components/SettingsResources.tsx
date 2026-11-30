@@ -1,10 +1,7 @@
 import { router } from "expo-router";
-import { ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react-native";
-import { Linking, Pressable, Text, View } from "react-native";
-import {
-  GITHUB_URL,
-  SETTINGS_RESOURCES,
-} from "@davar/shared/settingsResources";
+import { ChevronLeft, ChevronRight } from "lucide-react-native";
+import { Pressable, Text, View } from "react-native";
+import { SETTINGS_RESOURCES } from "@davar/shared/settingsResources";
 import { useTranslation } from "@/src/i18n/useTranslation";
 import { useProductStyle } from "@/src/features/product/ui";
 
@@ -12,17 +9,10 @@ export function SettingsResources() {
   const { t, isRTL } = useTranslation();
   const { colors } = useProductStyle();
   const Chevron = isRTL ? ChevronLeft : ChevronRight;
-  const items = [
-    ...SETTINGS_RESOURCES.map((item) => ({
-      ...item,
-      open: () => router.push(item.path),
-    })),
-    {
-      id: "github",
-      label: "settings.links.github",
-      open: () => void Linking.openURL(GITHUB_URL),
-    },
-  ];
+  const items = SETTINGS_RESOURCES.map((item) => ({
+    ...item,
+    open: () => router.push(item.path),
+  }));
   return (
     <View style={{ paddingTop: 20 }}>
       <Text
@@ -40,7 +30,7 @@ export function SettingsResources() {
       {items.map((item) => (
         <Pressable
           key={item.id}
-          accessibilityRole={item.id === "github" ? "link" : "button"}
+          accessibilityRole="button"
           onPress={item.open}
           style={({ pressed }) => ({
             minHeight: 50,
@@ -63,11 +53,7 @@ export function SettingsResources() {
           >
             {t(item.label)}
           </Text>
-          {item.id === "github" ? (
-            <ArrowUpRight size={18} color={colors.textSecondary} />
-          ) : (
-            <Chevron size={18} color={colors.textSecondary} />
-          )}
+          <Chevron size={18} color={colors.textSecondary} />
         </Pressable>
       ))}
     </View>

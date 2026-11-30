@@ -1,8 +1,5 @@
-import { ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
-import {
-	GITHUB_URL,
-	SETTINGS_RESOURCES,
-} from "@davar/shared/settingsResources";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { SETTINGS_RESOURCES } from "@davar/shared/settingsResources";
 import { useTranslation, type AppLanguage } from "../hooks/useTranslation";
 import type { RouteScreen } from "../utils/routeState";
 
@@ -40,15 +37,6 @@ export function SettingsResources({
 					<Chevron size={18} />
 				</button>
 			))}
-			<a
-				href={GITHUB_URL}
-				target="_blank"
-				rel="noopener noreferrer"
-				className={row}
-			>
-				{t("settings.links.github")}
-				<ArrowUpRight size={18} />
-			</a>
 		</section>
 	);
 }

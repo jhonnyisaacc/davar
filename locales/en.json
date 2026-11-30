@@ -36,7 +36,6 @@
     "nextVerse": "Next verse",
     "openFeatures": "Open features",
     "features": "Features",
-    "donate": "Donate",
     "openSettings": "Open settings",
     "chapterShort": "Ch",
     "verseShort": "Vs",
@@ -155,11 +154,9 @@
       "title": "About Davar",
       "textSources": "Text Sources",
       "commentarySources": "Commentary Sources",
-      "donate": "Donate",
       "terms": "Terms",
       "privacy": "Privacy",
-      "support": "Support",
-      "github": "GitHub"
+      "support": "Support"
     }
   },
   "home": {
@@ -197,10 +194,6 @@
         "dss": "Dead Sea Scrolls"
       }
     },
-    "donate": {
-      "title": "Donate",
-      "subtitle": "Support Davar development"
-    },
     "sourcesTitle": "Sources",
     "sources": {
       "hebrewTextLabel": "Hebrew text",
@@ -232,10 +225,7 @@
       "legal": "Legal",
       "terms": "Terms",
       "privacy": "Privacy",
-      "support": "Support",
-      "bug": "Bug",
-      "github": "GitHub",
-      "feedback": "Feedback"
+      "support": "Support"
     },
     "about": {
       "title": "About",
@@ -244,27 +234,9 @@
         "terms": "Terms",
         "privacy": "Privacy",
         "support": "Support",
-        "bug": "Bug",
-        "github": "GitHub",
-        "feedback": "Feedback",
         "sources": "Sources"
       }
     }
-  },
-  "donate": {
-    "intro": "Davar is free to read, without ads. If it serves your study, you can help keep it going.",
-    "kofi": "Support me on Ko-fi",
-    "kofiName": "Ko-fi",
-    "kofiDetail": "One-time or monthly",
-    "give": "Give",
-    "monthly": "Monthly",
-    "sponsor": "Sponsor",
-    "otherWays": "Other ways to give",
-    "ask": "Ask",
-    "alsoOnAndroid": "Also on Android",
-    "githubSponsor": "Github Sponsors",
-    "contactPrefix": "if you wanna know other methods to donate please contact me on",
-    "telegramLabel": "telegram"
   },
   "features": {
     "title": "Ideas",
@@ -278,9 +250,7 @@
       "search anything (latin characters or hebrew)",
       "septuagint",
       "greek εὐαγγέλιον"
-    ],
-    "openSourceNote": "this is an open source project, contribute and collaborate with your skills or ideas",
-    "repositoryLabel": "davar"
+    ]
   },
   "errors": {
     "uiFallbackTitle": "Something went wrong",
@@ -385,10 +355,6 @@
     "title": "Bookmarks",
     "emptyState": "Save verses to revisit them here."
   },
-  "feedback": {
-    "telegramReminder": "For comments and feedback, please chat with me on Telegram:",
-    "telegramLink": "Chat with me on Telegram"
-  },
   "tabs": {
     "home": "Home",
     "verse": "Verse",
@@ -492,11 +458,8 @@
     "description": "Need help or want to share feedback? Get in touch.",
     "emailLabel": "Email",
     "emailAction": "Email support",
-    "creator": "Contact the developer",
-    "telegramAction": "Open Telegram",
     "copyAddress": "Copy address",
-    "copied": "Copied",
-    "telegramLead": "Prefer chat? Message the developer on Telegram"
+    "copied": "Copied"
   },
   "commentarySources": {
     "description": "Published commentary and original source links.",

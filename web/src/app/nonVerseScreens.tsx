@@ -2,7 +2,6 @@ import { AccountScreen } from "./components/AccountScreen";
 import { SourcesScreen } from "./components/SourcesScreen";
 import { CommentarySourcesScreen } from "./components/CommentarySourcesScreen";
 import { SupportScreen } from "./components/SupportScreen";
-import { DonationPage } from "./components/DonationPage";
 import type { CommentaryContext } from "@davar/shared/productContracts";
 import { CalendarPanel } from "./features/calendar/CalendarPanel";
 import { ProductScreen } from "./components/ProductScreen";
@@ -10,7 +9,6 @@ import type { ReactNode } from "react";
 import type { BesorahLanguage } from "@davar/shared/greekBesorah";
 import { ConnectionErrorPage } from "./components/ConnectionErrorPage";
 import { FeaturesScreen } from "./components/FeaturesScreen";
-import { FeedbackScreen } from "./components/FeedbackScreen";
 import { HomeScreen } from "./components/HomeScreen";
 import { LegalScreen } from "./components/LegalScreen";
 import { NotFoundPage } from "./components/NotFoundPage";
@@ -116,7 +114,6 @@ export function renderNonVerseScreen({
 				<HomeScreen
 					language={language}
 					onFeaturesClick={() => onOpenScreen("features")}
-					onDonateClick={() => onOpenScreen("donate")}
 				/>
 			);
 		case "terms":
@@ -131,20 +128,6 @@ export function renderNonVerseScreen({
 			return (
 				<LegalScreen
 					kind="privacy"
-					language={language}
-					onBack={() => onOpenScreen("settings")}
-				/>
-			);
-		case "feedback":
-			return (
-				<FeedbackScreen
-					language={language}
-					onBack={() => onOpenScreen("home")}
-				/>
-			);
-		case "donate":
-			return (
-				<DonationPage
 					language={language}
 					onBack={() => onOpenScreen("settings")}
 				/>
