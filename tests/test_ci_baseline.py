@@ -150,7 +150,7 @@ class CommitAuditTest(unittest.TestCase):
         body = {
             "sha": "abc",
             "commit": {
-                "author": {"name": "jhonnyisaacc", "email": "60485595+jhonnyisaacc@users.noreply.github.com"},
+                "author": {"name": "heyjonyyy", "email": "60485595+heyjonyyy@users.noreply.github.com"},
                 "message": "chore(ci): fold the checks\n",
                 "verification": {"verified": True, "reason": "valid"},
                 "extra": {"kept": True},
@@ -167,7 +167,7 @@ class CommitAuditTest(unittest.TestCase):
         named["sha"] = "squash"
         named["commit"]["author"] = {
             "name": "Jhonny",
-            "email": "60485595+jhonnyisaacc@users.noreply.github.com",
+            "email": "60485595+heyjonyyy@users.noreply.github.com",
         }
         squash = self.audit([named])
         self.assertEqual(squash.returncode, 0, squash.stderr)
@@ -222,7 +222,7 @@ class CommitAuditGitTest(ScratchRepoTest):
 class PrePushTest(ScratchRepoTest):
     def push(self, *lines: str) -> subprocess.CompletedProcess[str]:
         return subprocess.run(
-            [str(HOOK), "origin", "https://github.com/jhonnyisaacc/davar"],
+            [str(HOOK), "origin", "https://github.com/heyjonyyy/davar"],
             input="".join(f"{line}\n" for line in lines),
             cwd=self.repo.path,
             env=self.repo.env,
@@ -314,7 +314,7 @@ class InstallGitHooksTest(ScratchRepoTest):
 
     def run_hook(self, name: str, stdin: str = "") -> subprocess.CompletedProcess[str]:
         return subprocess.run(
-            [str(self.hooks / name), "origin", "https://github.com/jhonnyisaacc/davar"],
+            [str(self.hooks / name), "origin", "https://github.com/heyjonyyy/davar"],
             input=stdin,
             cwd=self.repo.path,
             env=self.repo.env,

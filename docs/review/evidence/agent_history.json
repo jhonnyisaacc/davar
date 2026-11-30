@@ -593,7 +593,7 @@
     "author": {
       "id": "MDQ6VXNlcjYwNDg1NTk1",
       "is_bot": false,
-      "login": "jhonnyisaacc",
+      "login": "heyjonyyy",
       "name": "Jhonny"
     },
     "baseRefName": "main",
@@ -610,7 +610,7 @@
         "isMinimized": false,
         "minimizedReason": "",
         "reactionGroups": [],
-        "url": "https://github.com/jhonnyisaacc/davar/pull/250#issuecomment-5918485753",
+        "url": "https://github.com/heyjonyyy/davar/pull/250#issuecomment-5918485753",
         "viewerDidAuthor": false
       }
     ],
@@ -621,14 +621,14 @@
     "reviews": [],
     "state": "OPEN",
     "title": "feat: unify Davar v2 domains and Pen-based product flows",
-    "url": "https://github.com/jhonnyisaacc/davar/pull/250"
+    "url": "https://github.com/heyjonyyy/davar/pull/250"
   },
   "review_comments": {
     "count": 141,
     "authors": {
       "cursor[bot]": 15,
       "Copilot": 121,
-      "jhonnyisaacc": 5
+      "heyjonyyy": 5
     },
     "keyword_samples": [
       {
