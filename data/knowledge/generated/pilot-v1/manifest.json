@@ -25,7 +25,7 @@
       "id": "greek-lexicon",
       "owner": "davar",
       "path": "data/greek/preview/greek/releases/sblgnt/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/lexicon.json",
-      "repository": "https://github.com/jesuisjony/davar",
+      "repository": "https://github.com/jhonnyisaacc/davar",
       "revision": "ff2e1ad93eb2cea7407d5e93e14b5a532d16f602",
       "sha256": "05f541841c245761e8f8c45f9598675bef745b5d5574b02404e300486e2293ef"
     },
@@ -33,7 +33,7 @@
       "id": "oe",
       "owner": "davar",
       "path": "data/oe/daniel/7.json",
-      "repository": "https://github.com/jesuisjony/davar",
+      "repository": "https://github.com/jhonnyisaacc/davar",
       "revision": "ff2e1ad93eb2cea7407d5e93e14b5a532d16f602",
       "sha256": "c7a7f5aa460b695a23addde487090f39d6d8aee9aa4b51e5576f39b63e6a92d1"
     },
@@ -41,7 +41,7 @@
       "id": "delitzsch",
       "owner": "davar",
       "path": "data/delitzsch/parsed/john/1.json",
-      "repository": "https://github.com/jesuisjony/davar",
+      "repository": "https://github.com/jhonnyisaacc/davar",
       "revision": "ff2e1ad93eb2cea7407d5e93e14b5a532d16f602",
       "sha256": "d1771fa121b0f9c600abff7ad4e72107a596c1e5897ac42fde63b6d209852c80"
     },
@@ -49,7 +49,7 @@
       "id": "greek",
       "owner": "davar",
       "path": "data/greek/preview/greek/releases/sblgnt/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/books/john/1.json",
-      "repository": "https://github.com/jesuisjony/davar",
+      "repository": "https://github.com/jhonnyisaacc/davar",
       "revision": "ff2e1ad93eb2cea7407d5e93e14b5a532d16f602",
       "sha256": "4bd52de4568830211e937c8ba334a296fce3f71d06d7cfb98192359d2c90a279"
     },
@@ -57,7 +57,7 @@
       "id": "tth",
       "owner": "davar",
       "path": "data/tth/json/iojanan.json",
-      "repository": "https://github.com/jesuisjony/davar",
+      "repository": "https://github.com/jhonnyisaacc/davar",
       "revision": "ff2e1ad93eb2cea7407d5e93e14b5a532d16f602",
       "sha256": "3ceea9322f3706b119da0f9434dedadd3fbdae619df3a10c8669f6634f2cb3f0"
     },
@@ -65,7 +65,7 @@
       "id": "bdb",
       "owner": "davar",
       "path": "data/dict/lexicon/words.json",
-      "repository": "https://github.com/jesuisjony/davar",
+      "repository": "https://github.com/jhonnyisaacc/davar",
       "revision": "ff2e1ad93eb2cea7407d5e93e14b5a532d16f602",
       "sha256": "8d68705c3406b3d96ba87795475ad7cbba49ef8ac8e060d70a66db2aa2e15a78"
     },
@@ -74,7 +74,7 @@
       "kind": "lexicon",
       "owner": "davar",
       "path": "data/dict/lexicon/custom_definitions.json",
-      "repository": "https://github.com/jesuisjony/davar",
+      "repository": "https://github.com/jhonnyisaacc/davar",
       "revision": "ff2e1ad93eb2cea7407d5e93e14b5a532d16f602",
       "sha256": "8e7d8a27d14224c38ec55be01e772659e62fae6d5c143f36980e3ff0b8bd06d0"
     },
@@ -83,7 +83,7 @@
       "id": "shaul-son-of-man",
       "owner": "shaul",
       "path": "knowledge/concepts/son-of-man.yml",
-      "repository": "https://github.com/jesuisjony/shaul",
+      "repository": "https://github.com/jhonnyisaacc/shaul",
       "revision": "8c94b0fe9eca817e22340430309801d0ef76125b",
       "sha256": "2149ef22e2ab22af9957ddf7c260960081616827af4f5bdb270a9f5aaf43c701"
     },
@@ -92,7 +92,7 @@
       "id": "shaul-bar-enash-ar",
       "owner": "shaul",
       "path": "knowledge/words/bar-enash-ar.yml",
-      "repository": "https://github.com/jesuisjony/shaul",
+      "repository": "https://github.com/jhonnyisaacc/shaul",
       "revision": "8c94b0fe9eca817e22340430309801d0ef76125b",
       "sha256": "f311c24a6d9fa2cd4c9ec1781f09a9e466c19e423b3444f1de6ce9a502894819"
     },
@@ -101,7 +101,7 @@
       "id": "shaul-ben-ha-adam-he",
       "owner": "shaul",
       "path": "knowledge/words/ben-ha-adam-he.yml",
-      "repository": "https://github.com/jesuisjony/shaul",
+      "repository": "https://github.com/jhonnyisaacc/shaul",
       "revision": "8c94b0fe9eca817e22340430309801d0ef76125b",
       "sha256": "f507de3eb1221e3cd049a4bde306d8b22ad3ad878bf7e203dcdb4aa3b79e442a"
     },
@@ -110,7 +110,7 @@
       "id": "shaul-bar-enash-expresses-son-of-man",
       "owner": "shaul",
       "path": "knowledge/relations/bar-enash-expresses-son-of-man.yml",
-      "repository": "https://github.com/jesuisjony/shaul",
+      "repository": "https://github.com/jhonnyisaacc/shaul",
       "revision": "8c94b0fe9eca817e22340430309801d0ef76125b",
       "sha256": "7342af11f85f0b61631da9cecd4a0b7445ca75a6670f1ae66d17096f01603751"
     },
@@ -119,7 +119,7 @@
       "id": "shaul-son-of-man-daniel",
       "owner": "shaul",
       "path": "knowledge/mentions/son-of-man-daniel.yml",
-      "repository": "https://github.com/jesuisjony/shaul",
+      "repository": "https://github.com/jhonnyisaacc/shaul",
       "revision": "8c94b0fe9eca817e22340430309801d0ef76125b",
       "sha256": "caa060c91b8821474782efa606b0b570c1dd3540411d91c83e78cf032ff4e597"
     },
@@ -128,7 +128,7 @@
       "id": "shaul-juan_1_testigo_cordero",
       "owner": "shaul",
       "path": "content/besorah/juan_1_testigo_cordero.md",
-      "repository": "https://github.com/jesuisjony/shaul",
+      "repository": "https://github.com/jhonnyisaacc/shaul",
       "revision": "8c94b0fe9eca817e22340430309801d0ef76125b",
       "sha256": "3145ac300d932f7a1a9d4f2f8a61fe4c41b4a6d1334bd3574fa9ed7f10a1a3be"
     }

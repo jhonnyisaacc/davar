@@ -35,7 +35,7 @@ from .families import (
 
 NORMALIZER = "corpus-2"
 SNAPSHOTS = KNOWLEDGE / "corpus"
-DAVAR_REPOSITORY = "https://github.com/jesuisjony/davar"
+DAVAR_REPOSITORY = "https://github.com/jhonnyisaacc/davar"
 DAVAR_SCOPE = "data"
 DISPOSITIONS = ("included", "unavailable", "restricted", "deferred")
 REPORTS = ("coverage", "unresolved", "validation")

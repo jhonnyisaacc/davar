@@ -355,7 +355,7 @@
         "kind": "authored_mapping",
         "owner": "davar",
         "path": "data/knowledge/authored/pilots/relations.json",
-        "repository": "https://github.com/jesuisjony/davar",
+        "repository": "https://github.com/jhonnyisaacc/davar",
         "revision": "sha256:b266d1bc19f4bb21115bfb3a034bc2d3cf5ada0d2c7241a6aaa0547553147d5e",
         "sha256": "b266d1bc19f4bb21115bfb3a034bc2d3cf5ada0d2c7241a6aaa0547553147d5e",
         "visibility": "public"
@@ -365,7 +365,7 @@
         "kind": "authored_mapping",
         "owner": "davar",
         "path": "data/knowledge/authored/pilots/spans.json",
-        "repository": "https://github.com/jesuisjony/davar",
+        "repository": "https://github.com/jhonnyisaacc/davar",
         "revision": "sha256:6ac1fe0ef33c6667937e0f6d5b83438759f13a05ca29b8639cce4c8c5e2ce425",
         "sha256": "6ac1fe0ef33c6667937e0f6d5b83438759f13a05ca29b8639cce4c8c5e2ce425",
         "visibility": "public"
@@ -375,7 +375,7 @@
         "kind": "lexicon",
         "owner": "davar",
         "path": "data/dict/lexicon/words.json",
-        "repository": "https://github.com/jesuisjony/davar",
+        "repository": "https://github.com/jhonnyisaacc/davar",
         "revision": "ff2e1ad93eb2cea7407d5e93e14b5a532d16f602",
         "sha256": "8d68705c3406b3d96ba87795475ad7cbba49ef8ac8e060d70a66db2aa2e15a78",
         "visibility": "public"
@@ -385,7 +385,7 @@
         "kind": "dataset",
         "owner": "davar",
         "path": "data/oe/daniel/7.json",
-        "repository": "https://github.com/jesuisjony/davar",
+        "repository": "https://github.com/jhonnyisaacc/davar",
         "revision": "ff2e1ad93eb2cea7407d5e93e14b5a532d16f602",
         "sha256": "c7a7f5aa460b695a23addde487090f39d6d8aee9aa4b51e5576f39b63e6a92d1",
         "visibility": "public"
@@ -395,7 +395,7 @@
         "kind": "knowledge_record",
         "owner": "shaul",
         "path": "knowledge/words/bar-enash-ar.yml",
-        "repository": "https://github.com/jesuisjony/shaul",
+        "repository": "https://github.com/jhonnyisaacc/shaul",
         "revision": "8c94b0fe9eca817e22340430309801d0ef76125b",
         "sha256": "f311c24a6d9fa2cd4c9ec1781f09a9e466c19e423b3444f1de6ce9a502894819",
         "visibility": "public"
@@ -405,7 +405,7 @@
         "kind": "knowledge_record",
         "owner": "shaul",
         "path": "knowledge/relations/bar-enash-expresses-son-of-man.yml",
-        "repository": "https://github.com/jesuisjony/shaul",
+        "repository": "https://github.com/jhonnyisaacc/shaul",
         "revision": "8c94b0fe9eca817e22340430309801d0ef76125b",
         "sha256": "7342af11f85f0b61631da9cecd4a0b7445ca75a6670f1ae66d17096f01603751",
         "visibility": "public"
@@ -415,7 +415,7 @@
         "kind": "knowledge_record",
         "owner": "shaul",
         "path": "knowledge/concepts/son-of-man.yml",
-        "repository": "https://github.com/jesuisjony/shaul",
+        "repository": "https://github.com/jhonnyisaacc/shaul",
         "revision": "8c94b0fe9eca817e22340430309801d0ef76125b",
         "sha256": "2149ef22e2ab22af9957ddf7c260960081616827af4f5bdb270a9f5aaf43c701",
         "visibility": "public"
@@ -425,7 +425,7 @@
         "kind": "knowledge_record",
         "owner": "shaul",
         "path": "knowledge/mentions/son-of-man-daniel.yml",
-        "repository": "https://github.com/jesuisjony/shaul",
+        "repository": "https://github.com/jhonnyisaacc/shaul",
         "revision": "8c94b0fe9eca817e22340430309801d0ef76125b",
         "sha256": "caa060c91b8821474782efa606b0b570c1dd3540411d91c83e78cf032ff4e597",
         "visibility": "public"

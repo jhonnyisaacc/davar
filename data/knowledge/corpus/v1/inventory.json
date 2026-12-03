@@ -168,14 +168,14 @@
       "disposition": "included",
       "reason": "Public Shaul knowledge records at the pinned revision.",
       "evidence": ["docs/decisions/0015-knowledge-corpus-inventory.md:9", "scripts/knowledge/compatibility.py:38"],
-      "include": {"adapter": "shaul-record", "origin": "shaul", "root": "knowledge", "patterns": ["*/*.yml"], "repository": "https://github.com/jesuisjony/shaul", "revision": "8c94b0fe9eca817e22340430309801d0ef76125b"}
+      "include": {"adapter": "shaul-record", "origin": "shaul", "root": "knowledge", "patterns": ["*/*.yml"], "repository": "https://github.com/jhonnyisaacc/shaul", "revision": "8c94b0fe9eca817e22340430309801d0ef76125b"}
     },
     {
       "id": "shaul-notes",
       "disposition": "included",
       "reason": "Public Shaul notes under content/besorah, content/tanaj and content/temas at the pinned revision.",
       "evidence": ["docs/decisions/0015-knowledge-corpus-inventory.md:9", "docs/decisions/0015-knowledge-corpus-inventory.md:14"],
-      "include": {"adapter": "shaul-note", "origin": "shaul", "root": "content", "patterns": ["besorah/**/*.md", "tanaj/**/*.md", "temas/**/*.md"], "repository": "https://github.com/jesuisjony/shaul", "revision": "8c94b0fe9eca817e22340430309801d0ef76125b"}
+      "include": {"adapter": "shaul-note", "origin": "shaul", "root": "content", "patterns": ["besorah/**/*.md", "tanaj/**/*.md", "temas/**/*.md"], "repository": "https://github.com/jhonnyisaacc/shaul", "revision": "8c94b0fe9eca817e22340430309801d0ef76125b"}
     },
     {
       "id": "shaul-site-pages",
