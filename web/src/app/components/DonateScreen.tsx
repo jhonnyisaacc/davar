@@ -7,8 +7,8 @@ import { type AppLanguage, useTranslation } from "../hooks/useTranslation";
 import { PlayStoreBadge } from "./PlayStoreBadge";
 import { ResourceLinkRow } from "./ResourcePage";
 
-const KOFI_URL = "https://ko-fi.com/jhonnyisaacc";
-const GITHUB_SPONSORS_URL = "https://github.com/sponsors/jhonnyisaacc";
+const KOFI_URL = "https://ko-fi.com/jesuisjony";
+const GITHUB_SPONSORS_URL = "https://github.com/sponsors/jesuisjony";
 
 interface DonateScreenProps {
 	language: AppLanguage;
