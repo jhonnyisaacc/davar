@@ -69,6 +69,15 @@ def fetch_shaul(destination: Path):
     run(["git", "checkout", "--quiet", "FETCH_HEAD"], cwd=destination)
 
 
+OLD_GITHUB_OWNER = b"github.com/jhonnyisaacc"
+NEW_GITHUB_OWNER = b"github.com/jesuisjony"
+
+
+def github_owner_rename_only(before: bytes, after: bytes) -> bool:
+    """Permit rewriting the retired GitHub owner in otherwise identical files."""
+    return before.replace(OLD_GITHUB_OWNER, NEW_GITHUB_OWNER) == after
+
+
 def publication_compatible(path: str, before: bytes, after: bytes) -> bool:
     """Permit only the optional publication extension and metadata-only rehashes."""
     if path == "contracts/biblical-knowledge/v1/README.md":
@@ -314,6 +323,8 @@ def boundary(base: str, root=ROOT, shaul_root: Path | None = None):
             if path == WORKFLOW and workflow_change_additive(before, after):
                 continue
             if publication_compatible(path, before, after):
+                continue
+            if github_owner_rename_only(before, after):
                 continue
             if repinned and (
                 path == PILOT_INPUTS

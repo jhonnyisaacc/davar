@@ -39,3 +39,13 @@ def test_documentation_exception_is_append_only_and_other_paths_stay_closed():
     assert publication_compatible(path, b"kept\n", b"kept\nadded\n")
     assert not publication_compatible(path, b"kept\n", b"changed\n")
     assert not publication_compatible("data/knowledge/kept.json", b"{}", b"{}")
+
+
+def test_github_owner_rename_only_rewrites_retired_owner():
+    from scripts.knowledge.compatibility import github_owner_rename_only
+
+    before = b'{"repository": "https://github.com/jhonnyisaacc/davar"}\n'
+    after = b'{"repository": "https://github.com/jesuisjony/davar"}\n'
+    assert github_owner_rename_only(before, after)
+    assert not github_owner_rename_only(before, b'{"repository": "https://github.com/jesuisjony/other"}\n')
+    assert not github_owner_rename_only(before, before)
