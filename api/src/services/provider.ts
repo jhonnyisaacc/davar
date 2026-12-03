@@ -20,18 +20,28 @@ export function availableProviders(env: NodeJS.ProcessEnv = process.env): string
 	return [...seen];
 }
 
-export function sharedModel(env: NodeJS.ProcessEnv = process.env): string {
-	return env.SHARED_OPENROUTER_MODEL ?? "openrouter/free";
+export type OpenrouterTier = "free" | "sponsored";
+
+const SPONSORED_MODELS: ReadonlySet<string> = new Set(["openai/gpt-oss-120b"]);
+
+const OPENROUTER_MAX_PRICE: Record<OpenrouterTier, { prompt: number; completion: number }> = {
+	free: { prompt: 0, completion: 0 },
+	sponsored: { prompt: 0.2, completion: 1 },
+};
+
+export function openrouterTier(model: string): OpenrouterTier | null {
+	if (model === "openrouter/free" || /^[A-Za-z0-9._/-]+:free$/.test(model)) return "free";
+	return SPONSORED_MODELS.has(model) ? "sponsored" : null;
 }
 
-export function freeModel(model: string): boolean {
-	return model === "openrouter/free" || /^[A-Za-z0-9._/-]+:free$/.test(model);
+export function sharedModel(env: NodeJS.ProcessEnv = process.env): string {
+	return env.SHARED_OPENROUTER_MODEL ?? "openai/gpt-oss-120b";
 }
 
 export function sharedOpenrouter(
 	env: NodeJS.ProcessEnv = process.env,
 ): boolean {
-	return Boolean(env.OPENROUTER_API_KEY) && freeModel(sharedModel(env));
+	return Boolean(env.OPENROUTER_API_KEY) && openrouterTier(sharedModel(env)) !== null;
 }
 
 export function developmentOpenrouter(
@@ -42,7 +52,7 @@ export function developmentOpenrouter(
 	return (
 		nodeEnv === "development" &&
 		key.trim().length > 0 &&
-		freeModel(env.OPENROUTER_MODEL ?? "")
+		openrouterTier(env.OPENROUTER_MODEL ?? "") !== null
 	);
 }
 
@@ -57,9 +67,8 @@ export interface GenerateInput {
 }
 
 export async function generateCompletion(input: GenerateInput): Promise<string> {
-	const openrouterFree =
-		input.provider === "openrouter" && freeModel(input.model);
-	if (!providerSupported(input.provider) && !openrouterFree) {
+	const tier = input.provider === "openrouter" ? openrouterTier(input.model) : null;
+	if (!providerSupported(input.provider) && !tier) {
 		throw new DomainError("provider_not_supported", 503);
 	}
 	const http = input.http ?? fetchHttp;
@@ -112,9 +121,10 @@ export async function generateCompletion(input: GenerateInput): Promise<string> 
 			model: input.model,
 			messages: [{ role: "system", content: input.system }, ...input.messages],
 		};
-		if (input.provider === "openrouter" && freeModel(input.model)) {
+		if (tier) {
 			body.max_tokens = 2000;
-			body.provider = { max_price: { prompt: 0, completion: 0 } };
+			body.provider = { max_price: OPENROUTER_MAX_PRICE[tier] };
+			if (tier === "sponsored") body.reasoning = { effort: "low", exclude: true };
 		}
 		if (input.provider === "openrouter" && input.responseSchema) {
 			body.response_format = { type: "json_object" };

@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 import type { DatabaseOrTx } from "../db/client.js";
 import { providerConnections } from "../db/schema.js";
+import { DomainError } from "../lib/errors.js";
 import { checkRateLimit, rateLimitAvailable } from "./rateLimit.js";
 import { evaluateFlags, type FlagSet, type FlagsDeps } from "./flags.js";
 import {
@@ -26,14 +27,36 @@ export function dailySharedLimit(env: NodeJS.ProcessEnv = process.env): number {
 	return Math.min(1000, Math.max(1, Math.floor(parsed)));
 }
 
+export function userDailySharedLimit(env: NodeJS.ProcessEnv = process.env): number {
+	const parsed = Number(env.SHARED_AI_USER_DAILY_LIMIT ?? "20");
+	if (!Number.isFinite(parsed)) return 20;
+	return Math.min(200, Math.max(1, Math.floor(parsed)));
+}
+
+type SharedBucket = { bucket: string; limit: number; period: number };
+
+function sharedBuckets(userId: string | null, env: NodeJS.ProcessEnv): SharedBucket[] {
+	const global = [
+		{ bucket: "shared-ai/minute", limit: 20, period: 60 },
+		{ bucket: "shared-ai/day", limit: dailySharedLimit(env), period: 86400 },
+	];
+	if (!userId) return global;
+	return [
+		{ bucket: `shared-ai/user/${userId}`, limit: 3, period: 60 },
+		{ bucket: `shared-ai/user-day/${userId}`, limit: userDailySharedLimit(env), period: 86400 },
+		...global,
+	];
+}
+
 export async function sharedAvailable(
 	db: DatabaseOrTx,
 	env: NodeJS.ProcessEnv = process.env,
+	userId: string | null = null,
 ): Promise<boolean> {
-	return (
-		(await rateLimitAvailable(db, "shared-ai/minute", 20)) &&
-		(await rateLimitAvailable(db, "shared-ai/day", dailySharedLimit(env), 86400))
-	);
+	for (const { bucket, limit, period } of sharedBuckets(userId, env)) {
+		if (!(await rateLimitAvailable(db, bucket, limit, period))) return false;
+	}
+	return true;
 }
 
 export async function productCapabilities(
@@ -54,7 +77,7 @@ export async function productCapabilities(
 	});
 	const providers = flags.ai_provider_connections ? availableProviders(env) : [];
 	const shared =
-		flags.ai_shared_openrouter && sharedOpenrouter(env) && (await sharedAvailable(db, env));
+		flags.ai_shared_openrouter && sharedOpenrouter(env) && (await sharedAvailable(db, env, input.userId ?? null));
 	const sandbox = sandboxEnabled(env, input.nodeEnv ?? env.NODE_ENV ?? "development");
 	const development =
 		flags.ai_shared_openrouter && (developmentOpenrouter(env, input.nodeEnv ?? env.NODE_ENV ?? "development") || sandbox);
@@ -81,7 +104,8 @@ export async function reserveShared(
 	userId: string,
 	env: NodeJS.ProcessEnv = process.env,
 ): Promise<void> {
-	await checkRateLimit(db, `shared-ai/user/${userId}`, 3);
-	await checkRateLimit(db, "shared-ai/minute", 20);
-	await checkRateLimit(db, "shared-ai/day", dailySharedLimit(env), 86400);
+	if (!(await sharedAvailable(db, env, userId))) throw new DomainError("rate_limited", 429);
+	for (const { bucket, limit, period } of sharedBuckets(userId, env)) {
+		await checkRateLimit(db, bucket, limit, period);
+	}
 }
