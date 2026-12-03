@@ -150,7 +150,7 @@ class CommitAuditTest(unittest.TestCase):
         body = {
             "sha": "abc",
             "commit": {
-                "author": {"name": "jhonnyisaacc", "email": "60485595+jhonnyisaacc@users.noreply.github.com"},
+                "author": {"name": "jesuisjony", "email": "60485595+jesuisjony@users.noreply.github.com"},
                 "message": "chore(ci): fold the checks\n",
                 "verification": {"verified": True, "reason": "valid"},
                 "extra": {"kept": True},
@@ -166,8 +166,8 @@ class CommitAuditTest(unittest.TestCase):
         named = self.commit()
         named["sha"] = "squash"
         named["commit"]["author"] = {
-            "name": "Jhonny",
-            "email": "60485595+jhonnyisaacc@users.noreply.github.com",
+            "name": "Jony",
+            "email": "60485595+jesuisjony@users.noreply.github.com",
         }
         squash = self.audit([named])
         self.assertEqual(squash.returncode, 0, squash.stderr)
