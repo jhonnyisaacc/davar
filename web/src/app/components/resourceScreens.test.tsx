@@ -38,11 +38,11 @@ test("donate is a flat list of giving links", () => {
 		),
 	).toBeTruthy();
 	expect(ui.getByRole("link", { name: /Ko-fi/ }).getAttribute("href")).toBe(
-		"https://ko-fi.com/jhonnyisaacc",
+		"https://ko-fi.com/jesuisjony",
 	);
 	expect(
 		ui.getByRole("link", { name: /GitHub Sponsors/ }).getAttribute("href"),
-	).toBe("https://github.com/sponsors/jhonnyisaacc");
+	).toBe("https://github.com/sponsors/jesuisjony");
 	expect(
 		ui.getByRole("link", { name: /@jhonnyisaacc/ }).getAttribute("href"),
 	).toBe("https://t.me/jhonnyisaacc");
