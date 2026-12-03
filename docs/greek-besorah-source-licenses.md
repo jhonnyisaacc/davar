@@ -1,6 +1,6 @@
 # Greek Besorah — source licenses, TAGNT edition selection, and corpus coverage
 
-Authoritative report for [#161](https://github.com/jhonnyisaacc/davar/issues/161). Later importer and release issues must follow these decisions. Nestle-Aland permission is out of scope and is tracked in [milestone 7](https://github.com/jhonnyisaacc/davar/milestone/7).
+Authoritative report for [#161](https://github.com/jesuisjony/davar/issues/161). Later importer and release issues must follow these decisions. Nestle-Aland permission is out of scope and is tracked in [milestone 7](https://github.com/jesuisjony/davar/milestone/7).
 
 Checked against official notices on 13 September 2026. Recheck URLs before each data release.
 
@@ -119,7 +119,7 @@ Official TAGNT header:
 - Cases and final accents follow punctuation based on THGNT.
 - Edition-specific spellings are listed in Spelling variants.
 
-Importer rule for [#162](https://github.com/jhonnyisaacc/davar/issues/162):
+Importer rule for [#162](https://github.com/jesuisjony/davar/issues/162):
 
 1. Keep the token only if Editions includes `SBL`.
 2. If Spelling variants names `SBL`, use that spelling.
@@ -135,10 +135,10 @@ Selecting `SBL` from TAGNT yields SBL-tagged tokens in all 27 Besorah books. It 
 
 - TAGNT default spelling is NA28 for shared words unless a Spelling-variant line names SBL.
 - TAGNT punctuation follows THGNT conventions.
-- Some printed SBLGNT double-bracketed passages (Mark 16:9–20, John 7:53–8:11) have **no** `SBL` token in TAGNT. Treat them as absent in the TAGNT-SBL reading unless [#162](https://github.com/jhonnyisaacc/davar/issues/162) later proves an official SBL spelling/presence from a licensed SBLGNT source and records that as a documented modification.
+- Some printed SBLGNT double-bracketed passages (Mark 16:9–20, John 7:53–8:11) have **no** `SBL` token in TAGNT. Treat them as absent in the TAGNT-SBL reading unless [#162](https://github.com/jesuisjony/davar/issues/162) later proves an official SBL spelling/presence from a licensed SBLGNT source and records that as a documented modification.
 - Romans 16:25–27 is stored as `Rom.16.25{14.24}` without an `SBL` token. Do not relocate those rows to 14:24 for SBLGNT.
 
-[#162](https://github.com/jhonnyisaacc/davar/issues/162) must compare the selected token sequence to official SBLGNT and record remaining differences. This issue forbids concatenating alternatives; it does not claim the TAGNT `SBL` column is already a complete printed-SBLGNT dump.
+[#162](https://github.com/jesuisjony/davar/issues/162) must compare the selected token sequence to official SBLGNT and record remaining differences. This issue forbids concatenating alternatives; it does not claim the TAGNT `SBL` column is already a complete printed-SBLGNT dump.
 
 ## Corpus coverage
 

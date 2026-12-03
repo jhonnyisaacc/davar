@@ -46,7 +46,7 @@ an agent. Jhonny decided this in #386: an agent review is an approval, provided
 the decision records which agent reviewed it, so a later human pass can find
 every agent decision by its `reviewer` value.
 
-- A person reviewer is a GitHub login, such as `jhonnyisaacc`.
+- A person reviewer is a GitHub login, such as `jesuisjony`.
 - An agent reviewer names the agent, such as `codex-desktop`,
   `codex-delitzsch-review`, or `claude-delitzsch-review`.
 - A `rule:` reviewer, such as `rule:style_only_prefix_v5`, is a deterministic

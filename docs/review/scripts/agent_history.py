@@ -35,7 +35,7 @@ def gh_json(args):
 
 def review_comments():
     result = subprocess.run(
-        ["gh", "api", "--paginate", "repos/jhonnyisaacc/davar/pulls/comments?per_page=100"],
+        ["gh", "api", "--paginate", "repos/jesuisjony/davar/pulls/comments?per_page=100"],
         cwd=ROOT, capture_output=True, text=True,
     )
     if result.returncode != 0:

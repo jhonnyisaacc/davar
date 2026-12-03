@@ -8,8 +8,8 @@ Created during execution on 13 September 2026.
 
 | Milestone | URL |
 | --- | --- |
-| Greek Besorah — STEPBible launch | https://github.com/jhonnyisaacc/davar/milestone/6 |
-| Greek Besorah — licensed Nestle-Aland | https://github.com/jhonnyisaacc/davar/milestone/7 |
+| Greek Besorah — STEPBible launch | https://github.com/jesuisjony/davar/milestone/6 |
+| Greek Besorah — licensed Nestle-Aland | https://github.com/jesuisjony/davar/milestone/7 |
 
 Label: `greek-besorah`.
 
@@ -26,7 +26,7 @@ Close the STEPBible milestone only when the complete Greek experience ships publ
 - Hebrew transliteration defaults to **Hebrew letters** generated from Greek. Form and lemma transliterations are generated and labeled separately. No runtime AI transliteration.
 - Shared persisted setting: `besorahLanguage: "hebrew" | "greek"`. Existing users default to Hebrew.
 - Evangelio → Hebrew / Greek. Besorah Translation → Hutter / Delitzsch appears only for Hebrew and is restored when switching back. Move the New badge from Besorah Translation to Evangelio.
-- Keep Greek behind a feature gate until [#169](https://github.com/jhonnyisaacc/davar/issues/169). Enable the public setting and New badge together.
+- Keep Greek behind a feature gate until [#169](https://github.com/jesuisjony/davar/issues/169). Enable the public setting and New badge together.
 - Namespace assets, caches, and SQLite bundles by edition and revision. Validate complete bundles before activation. Retain rollback.
 - Nestle-Aland text is not imported until written permission and an authorized dataset exist. The publisher inquiry is drafted; sending it requires an explicit user instruction.
 
@@ -38,24 +38,24 @@ Implement one issue at a time through focused PRs. First implementation branch a
 
 | Order | Issue | Depends on |
 | ---: | --- | --- |
-| 1 | [Verify source licenses, TAGNT edition selection, and corpus coverage](https://github.com/jhonnyisaacc/davar/issues/161) | — |
-| 2 | [Build a reproducible Greek text and lexicon importer](https://github.com/jhonnyisaacc/davar/issues/162) | #161 |
-| 3 | [Import and map multilingual definitions; prepare reviewed translations](https://github.com/jhonnyisaacc/davar/issues/163) | #162 |
-| 4 | [Define and implement English, Spanish, and Hebrew transliteration](https://github.com/jhonnyisaacc/davar/issues/164) | #162 |
-| 5 | [Add Greek data interfaces, loading, caching, and mobile offline storage](https://github.com/jhonnyisaacc/davar/issues/165) | #162 |
-| 6 | [Add Hebrew/Greek settings and relocate the New badge](https://github.com/jhonnyisaacc/davar/issues/166) | #165 |
-| 7 | [Implement Greek reading and clickable word details](https://github.com/jhonnyisaacc/davar/issues/167) | #163–#166 |
-| 8 | [Add upstream update checks and validated data releases](https://github.com/jhonnyisaacc/davar/issues/168) | #162, #163, #165 |
-| 9 | [Complete cross-platform QA and enable Greek publicly](https://github.com/jhonnyisaacc/davar/issues/169) | #167, #168 |
+| 1 | [Verify source licenses, TAGNT edition selection, and corpus coverage](https://github.com/jesuisjony/davar/issues/161) | — |
+| 2 | [Build a reproducible Greek text and lexicon importer](https://github.com/jesuisjony/davar/issues/162) | #161 |
+| 3 | [Import and map multilingual definitions; prepare reviewed translations](https://github.com/jesuisjony/davar/issues/163) | #162 |
+| 4 | [Define and implement English, Spanish, and Hebrew transliteration](https://github.com/jesuisjony/davar/issues/164) | #162 |
+| 5 | [Add Greek data interfaces, loading, caching, and mobile offline storage](https://github.com/jesuisjony/davar/issues/165) | #162 |
+| 6 | [Add Hebrew/Greek settings and relocate the New badge](https://github.com/jesuisjony/davar/issues/166) | #165 |
+| 7 | [Implement Greek reading and clickable word details](https://github.com/jesuisjony/davar/issues/167) | #163–#166 |
+| 8 | [Add upstream update checks and validated data releases](https://github.com/jesuisjony/davar/issues/168) | #162, #163, #165 |
+| 9 | [Complete cross-platform QA and enable Greek publicly](https://github.com/jesuisjony/davar/issues/169) | #167, #168 |
 
 ## Nestle-Aland — issues
 
 | Issue | Depends on |
 | --- | --- |
-| [Obtain publisher permission and identify an authorized digital dataset](https://github.com/jhonnyisaacc/davar/issues/170) | — |
-| [Import and validate licensed NA28 text and word mappings](https://github.com/jhonnyisaacc/davar/issues/171) | #170 |
-| [Integrate the licensed edition, attribution, and permitted offline distribution](https://github.com/jhonnyisaacc/davar/issues/172) | #171 |
-| [Support NA29 when authorized digital data becomes available](https://github.com/jhonnyisaacc/davar/issues/173) | #171, #172 |
+| [Obtain publisher permission and identify an authorized digital dataset](https://github.com/jesuisjony/davar/issues/170) | — |
+| [Import and validate licensed NA28 text and word mappings](https://github.com/jesuisjony/davar/issues/171) | #170 |
+| [Integrate the licensed edition, attribution, and permitted offline distribution](https://github.com/jesuisjony/davar/issues/172) | #171 |
+| [Support NA29 when authorized digital data becomes available](https://github.com/jesuisjony/davar/issues/173) | #171, #172 |
 
 ## Sources, definitions, and transliteration
 
@@ -119,14 +119,14 @@ Each issue runs its own acceptance and verification list. Across the launch:
 
 ## Publisher inquiry (do not send)
 
-Draft for [#170](https://github.com/jhonnyisaacc/davar/issues/170). Sending requires an explicit user instruction after that issue exists.
+Draft for [#170](https://github.com/jesuisjony/davar/issues/170). Sending requires an explicit user instruction after that issue exists.
 
 ```text
 Subject: License inquiry — Nestle-Aland Greek New Testament in the Davar study app
 
 Dear Permissions / Licensing Team,
 
-I am writing to request permission to license an authorized digital edition of the Nestle-Aland Novum Testamentum Graece (currently NA28) for use in Davar (https://github.com/jhonnyisaacc/davar), a contemplative Bible study application for web and mobile (iOS and Android).
+I am writing to request permission to license an authorized digital edition of the Nestle-Aland Novum Testamentum Graece (currently NA28) for use in Davar (https://github.com/jesuisjony/davar), a contemplative Bible study application for web and mobile (iOS and Android).
 
 Davar already offers Hebrew Scriptures and a Hebrew New Testament (Besorah). We are adding a Greek Besorah reading mode. The initial public Greek text uses the SBL Greek New Testament, tagged with STEPBible TAGNT/TBESG data, under those projects’ published licenses. We want to offer Nestle-Aland as a distinct, clearly attributed edition when we have an authorized dataset and written permission.
 

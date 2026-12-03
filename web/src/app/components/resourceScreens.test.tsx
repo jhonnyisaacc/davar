@@ -44,8 +44,8 @@ test("donate is a flat list of giving links", () => {
 		ui.getByRole("link", { name: /GitHub Sponsors/ }).getAttribute("href"),
 	).toBe("https://github.com/sponsors/jesuisjony");
 	expect(
-		ui.getByRole("link", { name: /@jhonnyisaacc/ }).getAttribute("href"),
-	).toBe("https://t.me/jhonnyisaacc");
+		ui.getByRole("link", { name: /@jesuisjony/ }).getAttribute("href"),
+	).toBe("https://t.me/jesuisjony");
 	expect(
 		ui
 			.getByRole("link", { name: "Get it on Google Play" })
@@ -101,8 +101,8 @@ test("support focuses the email and keeps telegram quiet", async () => {
 		ui.getByText("Prefer chat? Message the developer on Telegram"),
 	).toBeTruthy();
 	expect(
-		ui.getByRole("link", { name: "@jhonnyisaacc" }).getAttribute("href"),
-	).toBe("https://t.me/jhonnyisaacc");
+		ui.getByRole("link", { name: "@jesuisjony" }).getAttribute("href"),
+	).toBe("https://t.me/jesuisjony");
 });
 
 test("commentary lists the source and a published article", async () => {

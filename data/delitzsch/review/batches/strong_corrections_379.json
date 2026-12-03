@@ -22,7 +22,7 @@
         "lexicon": "H1278 בְּרִיאָה: a creation, thing created. H1277 בָּרִיא: fat; healthy, sound.",
         "grammar": "Patah under ה with dagesh in the following בּ is the article. The rest of the word, בְּרִיאָה, has the consonants and vowels of the H1278 lemma, including the final ה.",
         "context": "מֵרֵאשִׁית הַבְּרִיאָה אֲשֶׁר בָּרָא אֱלֹהִים, from the beginning of the creation which God created. The relative clause uses the verb בָּרָא from the same root.",
-        "issue": "https://github.com/jhonnyisaacc/davar/issues/379"
+        "issue": "https://github.com/jesuisjony/davar/issues/379"
       }
     },
     {
@@ -46,7 +46,7 @@
         "lexicon": "H3618 כַּלָּה: daughter-in-law, bride. H5369 נֵר (Nêr): lamp.",
         "grammar": "Patah under the first כ with dagesh in the second כּ is כְּ with the article absorbed. The stem כַּלָּה is the H3618 lemma, and the tagged Hk prefix stays.",
         "context": "נְכוֹנָה כַכַּלָּה הַמְקֻשֶּׁטֶת לְבַעְלָהּ, prepared as the bride adorned for her husband.",
-        "issue": "https://github.com/jhonnyisaacc/davar/issues/379"
+        "issue": "https://github.com/jesuisjony/davar/issues/379"
       }
     }
   ]

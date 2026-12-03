@@ -230,7 +230,7 @@ def artifacts(root: Path = ROOT, profile=None, **source_roots):
                 id="source:authored-" + name,
                 owner="davar",
                 kind="authored_mapping",
-                repository="https://github.com/jhonnyisaacc/davar",
+                repository="https://github.com/jesuisjony/davar",
                 revision="sha256:" + checksum,
                 path=path.as_posix(),
                 sha256=checksum,

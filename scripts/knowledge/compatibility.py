@@ -36,7 +36,7 @@ KNOWLEDGE_COMMANDS = (
     "scripts.knowledge.compatibility shaul",
 )
 SHAUL_REVISION = "8c94b0fe9eca817e22340430309801d0ef76125b"
-SHAUL_ORIGIN = "https://github.com/jhonnyisaacc/shaul.git"
+SHAUL_ORIGIN = "https://github.com/jesuisjony/shaul.git"
 PILOT_INPUTS = "data/knowledge/pilot-inputs.json"
 EDITIONS = "data/knowledge/registries/editions.json"
 PILOT_OUTPUT = "data/knowledge/generated/pilot-v1/"

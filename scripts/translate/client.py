@@ -16,7 +16,7 @@ DEFAULT_TIMEOUT = 180
 BUDGET_HTTP_CODES = frozenset({402, 429})
 FATAL_HTTP_CODES = frozenset({401, 403})
 HTTP_RETRIES = 3
-REFERER = "https://github.com/jhonnyisaacc/davar"
+REFERER = "https://github.com/jesuisjony/davar"
 TITLE = "Davar translations"
 
 TRANSLATION_JSON_SCHEMA = {

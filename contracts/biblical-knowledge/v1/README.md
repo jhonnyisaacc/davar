@@ -106,7 +106,7 @@ transcripts and local-only Shaul records are excluded. Public availability alone
 does not grant redistribution permission or bypass an edition's release gates.
 
 Corpus-wide normalization is tracked separately in
-https://github.com/jhonnyisaacc/davar/issues/200. It is not a merge prerequisite
+https://github.com/jesuisjony/davar/issues/200. It is not a merge prerequisite
 for this foundation and does not block #198's bounded Romans fixture. UI, calendar,
 performance and store-release issues are independent. No downstream issue is closed
 by these fixtures. Future consumers preserve external IDs; they must not depend on

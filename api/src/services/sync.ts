@@ -37,7 +37,7 @@ export async function fetchFeed(env: NodeJS.ProcessEnv = process.env): Promise<s
 	const timeout = setTimeout(() => controller.abort(), 20000);
 	try {
 		const response = await fetch(FEED_URL, {
-			headers: { "User-Agent": "DavarCalendar/1.0 (+https://github.com/jhonnyisaacc/davar)" },
+			headers: { "User-Agent": "DavarCalendar/1.0 (+https://github.com/jesuisjony/davar)" },
 			signal: controller.signal,
 		});
 		if (!response.ok || !response.body) {

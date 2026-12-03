@@ -36,9 +36,9 @@ Then run:
 ## Useful verification commands
 
 ```bash
-gh api repos/jhonnyisaacc/davar/environments --jq '.environments[].name'
-gh api repos/jhonnyisaacc/davar/environments/production
-gh api repos/jhonnyisaacc/davar/environments/mobile-production
+gh api repos/jesuisjony/davar/environments --jq '.environments[].name'
+gh api repos/jesuisjony/davar/environments/production
+gh api repos/jesuisjony/davar/environments/mobile-production
 ```
 
 ## Notes
@@ -49,8 +49,8 @@ gh api repos/jhonnyisaacc/davar/environments/mobile-production
 - If `EXPO_TOKEN` was not set before running the script, add it later:
 
 ```bash
-gh secret set EXPO_TOKEN --repo jhonnyisaacc/davar --env mobile-preview
-gh secret set EXPO_TOKEN --repo jhonnyisaacc/davar --env mobile-production
+gh secret set EXPO_TOKEN --repo jesuisjony/davar --env mobile-preview
+gh secret set EXPO_TOKEN --repo jesuisjony/davar --env mobile-production
 ```
 
 ## Mobile EAS secrets
@@ -71,8 +71,8 @@ Automatic native publish runs `eas build` and `eas submit` with `--platform andr
 A JavaScript-only diff, including files under `shared/**`, runs `eas update`. Plugin, permission, icon, native-dependency, `runtimeVersion`, app version, and `eas.json` diffs run `eas build` and `eas submit` for Android. Generated `mobile/ios` and `mobile/android` trees are gitignored, so the classifier reads `mobile/app.json` and `mobile/package.json` for those native signals. Pull requests that change either workflow run a fixture check with a fake Play JSON and do not call Expo.
 
 ```bash
-gh secret set EXPO_TOKEN --repo jhonnyisaacc/davar
-gh secret set GOOGLE_PLAY_SERVICE_ACCOUNT_JSON --repo jhonnyisaacc/davar < play-service-account.json
+gh secret set EXPO_TOKEN --repo jesuisjony/davar
+gh secret set GOOGLE_PLAY_SERVICE_ACCOUNT_JSON --repo jesuisjony/davar < play-service-account.json
 ```
 
 ## Web preview API secrets (repo-level)
@@ -81,7 +81,7 @@ gh secret set GOOGLE_PLAY_SERVICE_ACCOUNT_JSON --repo jhonnyisaacc/davar < play-
 [railway-preview.md](./railway-preview.md)). Prefer staging:
 
 ```bash
-gh secret set STAGING_API_URL --repo jhonnyisaacc/davar --body 'https://davar-staging.up.railway.app'
+gh secret set STAGING_API_URL --repo jesuisjony/davar --body 'https://davar-staging.up.railway.app'
 ```
 
 Keep `PUBLIC_API_URL` only as a fallback when `STAGING_API_URL` is unset.

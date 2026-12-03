@@ -565,14 +565,14 @@ export default function HomeScreen() {
                     icon: "bug",
                     onPress: () =>
                       void openUrlSafely(
-                        "https://github.com/jhonnyisaacc/davar/issues/new",
+                        "https://github.com/jesuisjony/davar/issues/new",
                       ),
                   },
                   {
                     label: t("home.about.items.github"),
                     icon: "github",
                     onPress: () =>
-                      void openUrlSafely("https://github.com/jhonnyisaacc/davar"),
+                      void openUrlSafely("https://github.com/jesuisjony/davar"),
                   },
                   {
                     label: t("home.about.items.feedback"),

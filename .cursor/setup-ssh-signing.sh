@@ -6,8 +6,8 @@ if [ -z "${SSH_SIGNING_KEY_BASE64:-}" ]; then
   exit 1
 fi
 
-email="60485595+jhonnyisaacc@users.noreply.github.com"
-name="jhonnyisaacc"
+email="60485595+jesuisjony@users.noreply.github.com"
+name="jesuisjony"
 ssh_dir="${HOME}/.ssh"
 priv="${ssh_dir}/davar_signing_ed25519"
 pub="${priv}.pub"

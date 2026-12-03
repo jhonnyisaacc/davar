@@ -282,7 +282,7 @@ jobs:
       - uses: actions/checkout@v4
         if: matrix.suite == 'shaul-compatibility'
         with:
-          repository: jhonnyisaacc/shaul
+          repository: jesuisjony/shaul
           ref: 8c94b0fe9eca817e22340430309801d0ef76125b
           path: shaul
       - uses: actions/setup-python@v5

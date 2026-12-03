@@ -18,7 +18,7 @@ from scripts.knowledge.core import normalize_tag
 
 ROOT = Path(__file__).resolve().parents[2]
 REVISION = "8c94b0fe9eca817e22340430309801d0ef76125b"
-REPOSITORY = "https://github.com/jhonnyisaacc/shaul"
+REPOSITORY = "https://github.com/jesuisjony/shaul"
 DEFAULT_OUTPUT = ROOT / "data/commentary/generated"
 IGNORED = {"private", "templates", ".obsidian"}
 PRIVATE_PATH = re.compile(r"(?:private/(?:transcripts|sources)/|knowledge/private/|/Users/)", re.I)

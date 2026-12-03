@@ -46,7 +46,7 @@ fixed per preview deploy.
 | `RAILWAY_TOKEN` | yes for API staging deploys | Project token scoped to the staging environment |
 
 ```bash
-gh secret set STAGING_API_URL --repo jhonnyisaacc/davar --body 'https://davar-staging.up.railway.app'
+gh secret set STAGING_API_URL --repo jesuisjony/davar --body 'https://davar-staging.up.railway.app'
 ```
 
 Production Pages (`davar.bible`) builds from Cloudflare's Git integration on
@@ -84,7 +84,7 @@ CORS already allows `https://davar.bible` and `https://*.davar.pages.dev`
 
 ## Live source
 
-Production and staging both deploy GitHub repo `jhonnyisaacc/davar` with
+Production and staging both deploy GitHub repo `jesuisjony/davar` with
 root directory `/api`.
 
 Cloudflare previews call `https://davar-staging.up.railway.app`. That

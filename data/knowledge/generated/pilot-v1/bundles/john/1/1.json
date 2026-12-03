@@ -324,7 +324,7 @@
         "kind": "lexicon",
         "owner": "davar",
         "path": "data/dict/lexicon/words.json",
-        "repository": "https://github.com/jhonnyisaacc/davar",
+        "repository": "https://github.com/jesuisjony/davar",
         "revision": "ff2e1ad93eb2cea7407d5e93e14b5a532d16f602",
         "sha256": "8d68705c3406b3d96ba87795475ad7cbba49ef8ac8e060d70a66db2aa2e15a78",
         "visibility": "public"
@@ -334,7 +334,7 @@
         "kind": "dataset",
         "owner": "davar",
         "path": "data/delitzsch/parsed/john/1.json",
-        "repository": "https://github.com/jhonnyisaacc/davar",
+        "repository": "https://github.com/jesuisjony/davar",
         "revision": "ff2e1ad93eb2cea7407d5e93e14b5a532d16f602",
         "sha256": "d1771fa121b0f9c600abff7ad4e72107a596c1e5897ac42fde63b6d209852c80",
         "visibility": "public"
@@ -344,7 +344,7 @@
         "kind": "dataset",
         "owner": "davar",
         "path": "data/greek/preview/greek/releases/sblgnt/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/books/john/1.json",
-        "repository": "https://github.com/jhonnyisaacc/davar",
+        "repository": "https://github.com/jesuisjony/davar",
         "revision": "ff2e1ad93eb2cea7407d5e93e14b5a532d16f602",
         "sha256": "4bd52de4568830211e937c8ba334a296fce3f71d06d7cfb98192359d2c90a279",
         "visibility": "public"
@@ -354,7 +354,7 @@
         "kind": "lexicon",
         "owner": "davar",
         "path": "data/greek/preview/greek/releases/sblgnt/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/lexicon.json",
-        "repository": "https://github.com/jhonnyisaacc/davar",
+        "repository": "https://github.com/jesuisjony/davar",
         "revision": "ff2e1ad93eb2cea7407d5e93e14b5a532d16f602",
         "sha256": "05f541841c245761e8f8c45f9598675bef745b5d5574b02404e300486e2293ef",
         "visibility": "public"
@@ -364,7 +364,7 @@
         "kind": "dataset",
         "owner": "davar",
         "path": "data/tth/json/iojanan.json",
-        "repository": "https://github.com/jhonnyisaacc/davar",
+        "repository": "https://github.com/jesuisjony/davar",
         "revision": "ff2e1ad93eb2cea7407d5e93e14b5a532d16f602",
         "sha256": "3ceea9322f3706b119da0f9434dedadd3fbdae619df3a10c8669f6634f2cb3f0",
         "visibility": "public"
