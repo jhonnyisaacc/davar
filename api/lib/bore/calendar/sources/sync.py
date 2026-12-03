@@ -192,6 +192,6 @@ def _pending_reason(group) -> str:
 
 
 def _fetch(url: str) -> str:
-    request = Request(url, headers={"User-Agent": "BoreCalendar/1.0 (+https://github.com/jhonnyisaacc/bore)"})
+    request = Request(url, headers={"User-Agent": "BoreCalendar/1.0 (+https://github.com/jesuisjony/bore)"})
     with urlopen(request, timeout=30) as response:
         return response.read().decode("utf-8")

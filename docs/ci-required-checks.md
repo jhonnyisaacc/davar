@@ -6,7 +6,7 @@ The job `gate` is the check to require on `main`. It fails when any needed job f
 
 Web production status is recorded when the `web` job succeeded. The `Web Production Status` workflow only writes a GitHub deployment record for `https://davar.bible`. It does not publish Cloudflare Pages. Another job failing does not block that record. A skipped `web` job does not create it.
 
-`hygiene` runs on every pull request. It checks the branch name, that each commit is Verified and authored with the owner email, that no commit message has an AI co-author trailer, gitleaks, and actionlint. The author name is `jhonnyisaacc`, or `Jhonny` when GitHub squash-merge records the account display name.
+`hygiene` runs on every pull request. It checks the branch name, that each commit is Verified and authored with the owner email, that no commit message has an AI co-author trailer, gitleaks, and actionlint. The author name is `jesuisjony`, or `Jony` when GitHub squash-merge records the account display name.
 
 `api`, `web`, `mobile`, `python`, and `knowledge` run only when `.github/ci/path-filters.yml` matches a changed path. `dup-code` runs on every pull request. The duplicate count is `.github/ci/dup-baseline.json`. A higher count fails the job. Lower the file in the same pull request after extracting the shared code.
 

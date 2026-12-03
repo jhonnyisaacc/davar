@@ -166,8 +166,8 @@ represented in the audit report; unresolved conflicts remain `needs_review`.
 
 ## 8. Follow-up implementation plan
 
-The concrete execution issue is [#152](https://github.com/jhonnyisaacc/davar/issues/152),
-linked to this design by [PR #144](https://github.com/jhonnyisaacc/davar/pull/144).
+The concrete execution issue is [#152](https://github.com/jesuisjony/davar/issues/152),
+linked to this design by [PR #144](https://github.com/jesuisjony/davar/pull/144).
 It owns implementation and release verification; this document remains the
 policy contract. Its milestones are:
 

@@ -106,13 +106,13 @@ export function HomeScreen({
 		{
 			label: t("home.aboutItems.bug"),
 			Icon: Bug,
-			href: "https://github.com/jhonnyisaacc/davar/issues/new",
+			href: "https://github.com/jesuisjony/davar/issues/new",
 			target: "_blank",
 		},
 		{
 			label: t("home.aboutItems.github"),
 			Icon: FaGithub,
-			href: "https://github.com/jhonnyisaacc/davar",
+			href: "https://github.com/jesuisjony/davar",
 			target: "_blank",
 		},
 		{

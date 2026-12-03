@@ -98,5 +98,5 @@ export const useTranslation = (language: AppLanguage) => {
 };
 
 export const getSupportTelegramUrl = (_language: AppLanguage): string => {
-	return "https://t.me/jhonnyisaacc";
+	return "https://t.me/jesuisjony";
 };

@@ -222,7 +222,7 @@ class CommitAuditGitTest(ScratchRepoTest):
 class PrePushTest(ScratchRepoTest):
     def push(self, *lines: str) -> subprocess.CompletedProcess[str]:
         return subprocess.run(
-            [str(HOOK), "origin", "https://github.com/jhonnyisaacc/davar"],
+            [str(HOOK), "origin", "https://github.com/jesuisjony/davar"],
             input="".join(f"{line}\n" for line in lines),
             cwd=self.repo.path,
             env=self.repo.env,
@@ -314,7 +314,7 @@ class InstallGitHooksTest(ScratchRepoTest):
 
     def run_hook(self, name: str, stdin: str = "") -> subprocess.CompletedProcess[str]:
         return subprocess.run(
-            [str(self.hooks / name), "origin", "https://github.com/jhonnyisaacc/davar"],
+            [str(self.hooks / name), "origin", "https://github.com/jesuisjony/davar"],
             input=stdin,
             cwd=self.repo.path,
             env=self.repo.env,

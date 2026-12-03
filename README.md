@@ -26,7 +26,7 @@ A minimalist Bible study app focused on Hebrew Scriptures.
 ### 1) Clone and install
 
 ```bash
-git clone https://github.com/jhonnyisaacc/davar.git
+git clone https://github.com/jesuisjony/davar.git
 cd davar
 mise trust
 mise install

@@ -1,6 +1,6 @@
 # Davar v2 issue alignment
 
-Reviewed open issues in jhonnyisaacc/davar, qahal, bore and shaul on 2026-09-30.
+Reviewed open issues in jesuisjony/davar, qahal, bore and shaul on 2026-09-30.
 Issue state does not prove implementation state; repository code remains the
 source of truth. Source revisions: Davar main c10a71a74, Qahal domain 07b11fa,
 Qahal Rails scaffold f2c13a5, Bore 5e2593e. Shaul main 8c94b0fe9eca817e22340430309801d0ef76125b is read-only; its

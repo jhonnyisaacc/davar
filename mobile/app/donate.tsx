@@ -19,8 +19,8 @@ import { useTranslation } from "@/src/i18n/useTranslation";
 const DONATION_CONFIG = {
   githubSponsor: "https://github.com/sponsors/jesuisjony",
   kofi: "https://ko-fi.com/jesuisjony",
-  telegram: "https://t.me/jhonnyisaacc",
-  telegramHandle: "@jhonnyisaacc",
+  telegram: "https://t.me/jesuisjony",
+  telegramHandle: "@jesuisjony",
 };
 
 const createStyles = (colors: ReturnType<typeof getColors>) =>
