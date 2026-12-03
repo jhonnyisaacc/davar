@@ -42,6 +42,8 @@ const TABLES = [
 	"notifications",
 	"assemblies",
 	"articles",
+	"knowledge_documents",
+	"knowledge_corpora",
 	"month_confirmations",
 	"new_moon_observations",
 	"calendar_source_entries",

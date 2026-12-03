@@ -153,6 +153,7 @@ bun run jobs:recover    # release interrupted sponsored consultations
 bun run jobs:calendar   # reviewed-file sync; no-op without an explicit payload
 bun run jobs:notify     # Telegram outbox delivery
 bun run import:qahal / import:articles / import:observations  # IMPORT_FILE=... [APPLY=1]
+bun run import:knowledge  # SHAUL_DIR=<clean Shaul checkout> [APPLY=1]; re-importing the previous checkout rolls back
 bun run operator:issue-invitation   # print a 7-digit code, 30 days, 100 uses
 bun run operator:verify-leader      # USER_ID=... sets leader_verified for an eligible leader
 # From the repo root. The job commands call the same functions as the scheduler.
@@ -180,6 +181,16 @@ the single sponsored-consultation rule, calendar responses against the pinned
 Bore bridge, and `tests/fixtures/contract.json`, which snapshots the JSON
 shapes used by the mobile/web account, assemblies, commentary and calendar
 calls. Mobile/web tests are untouched; fields they assume are preserved.
+
+The commentary retrieval eval is offline. It builds the knowledge index from a
+Shaul checkout, replays the query rewrites recorded in
+`eval/commentary/rewrites.json`, prints recall@8, and exits 1 when recall falls
+below `eval/commentary/baseline.json`:
+
+```sh
+SHAUL_DIR=~/src/shaul bun run eval:commentary
+OPENROUTER_API_KEY=... bun run eval:commentary:record  # re-record rewrites only when the rewrite prompt or model changes
+```
 
 ## Routes (all preserved exactly)
 

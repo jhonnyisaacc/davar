@@ -1,0 +1,136 @@
+[
+	{
+		"id": "son-of-man-en",
+		"q": "What is the Son of Man?",
+		"locale": "en",
+		"gold": [
+			"ben_hijo_titulos_mesias"
+		]
+	},
+	{
+		"id": "son-of-man-es",
+		"q": "¿Qué significa Hijo del Hombre?",
+		"locale": "es",
+		"gold": [
+			"ben_hijo_titulos_mesias"
+		]
+	},
+	{
+		"id": "aba-en",
+		"q": "What is Aba?",
+		"locale": "en",
+		"gold": [
+			"elohim_aba",
+			"juan_14_abba",
+			"juan_10_abba"
+		]
+	},
+	{
+		"id": "aba-es",
+		"q": "¿Qué es Aba?",
+		"locale": "es",
+		"gold": [
+			"elohim_aba",
+			"juan_14_abba",
+			"juan_10_abba"
+		]
+	},
+	{
+		"id": "mt5-abolish",
+		"q": "Did Jesus come to abolish the law? Matthew 5:17",
+		"locale": "en",
+		"gold": [
+			"abolicion_de_la_tora"
+		]
+	},
+	{
+		"id": "abolio-es",
+		"q": "¿Jesús abolió la Torá en la cruz?",
+		"locale": "es",
+		"gold": [
+			"abolicion_de_la_tora",
+			"colosenses_2",
+			"efesios_2_enemistad"
+		]
+	},
+	{
+		"id": "col2-sabbath",
+		"q": "Colossians 2:16 says let no one judge you about Sabbaths, so Christians don't have to keep the Sabbath, right?",
+		"locale": "en",
+		"gold": [
+			"colosenses_2",
+			"shabat"
+		]
+	},
+	{
+		"id": "rom6-grace",
+		"q": "Romans 6:14 says we are not under law but under grace. Doesn't that mean the Torah is not for believers?",
+		"locale": "en",
+		"gold": [
+			"romanos_6",
+			"galatas_3_bajo_ley",
+			"galatas_3_torah_gracia"
+		]
+	},
+	{
+		"id": "mk7-foods",
+		"q": "In Mark 7:19 Jesus declared all foods clean, so can we eat pork?",
+		"locale": "en",
+		"gold": [
+			"marcos_7"
+		]
+	},
+	{
+		"id": "acts10-vision",
+		"q": "Peter's vision in Acts 10 means unclean animals are now clean?",
+		"locale": "en",
+		"gold": []
+	},
+	{
+		"id": "acts15-gentiles",
+		"q": "Acts 15 says gentiles only have to keep four rules, not the whole Torah",
+		"locale": "en",
+		"gold": []
+	},
+	{
+		"id": "heb8-obsolete",
+		"q": "Hebrews 8:13 says the old covenant is obsolete, so the Torah is over",
+		"locale": "en",
+		"gold": [
+			"hebreos_8"
+		]
+	},
+	{
+		"id": "rom10-end",
+		"q": "¿Romanos 10:4 dice que Cristo es el fin de la ley?",
+		"locale": "es",
+		"gold": [
+			"romanos_10"
+		]
+	},
+	{
+		"id": "eph2-abolished",
+		"q": "Ephesians 2:15 says he abolished the law of commandments in ordinances",
+		"locale": "en",
+		"gold": [
+			"efesios_2_enemistad",
+			"efesios_2_lejania"
+		]
+	},
+	{
+		"id": "gal-curse",
+		"q": "Galatians 3:13 says the law is a curse",
+		"locale": "en",
+		"gold": [
+			"galatas_3"
+		]
+	},
+	{
+		"id": "israel-replaced",
+		"q": "Did the Church replace Israel?",
+		"locale": "en",
+		"gold": [
+			"israel_no_reemplazado"
+		]
+	}
+]
