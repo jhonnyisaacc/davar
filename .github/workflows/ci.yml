@@ -338,6 +338,11 @@ jobs:
       - name: Duplicate-code baseline
         run: bash scripts/ci/dup-code.sh
 
+  verify:
+    uses: jesuisjony/binah/.github/workflows/gate.yml@main
+    with:
+      setup: bun python
+
   gate:
     name: gate
     needs: [changes, hygiene, api, web, mobile, python, knowledge, dup-code]
