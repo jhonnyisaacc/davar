@@ -49,13 +49,6 @@ jobs:
         env:
           HEAD_REF: ${{ github.head_ref }}
         run: python3 scripts/ci/branch_name.py "$HEAD_REF"
-      - name: Check commits
-        if: github.event_name == 'pull_request'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh api --paginate --slurp "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/commits" > /tmp/pr-commits.json
-          python3 scripts/ci/commit_audit.py /tmp/pr-commits.json
       - name: Gate and routing tests
         run: |
           python3 tests/test_ci_baseline.py

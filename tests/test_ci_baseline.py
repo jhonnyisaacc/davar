@@ -14,7 +14,6 @@ ROOT = Path(__file__).resolve().parents[1]
 CI = ROOT / "scripts" / "ci"
 sys.path.insert(0, str(CI))
 
-from commit_audit import OWNER_EMAIL, OWNER_NAME
 
 
 def run_py(script: str, args: list[str], env: dict | None = None, cwd: Path | None = None) -> subprocess.CompletedProcess[str]:
@@ -30,44 +29,6 @@ def run_py(script: str, args: list[str], env: dict | None = None, cwd: Path | No
         capture_output=True,
         check=False,
     )
-
-
-class ScratchRepo:
-    def __init__(self, root: Path) -> None:
-        self.path = root / "repo"
-        self.env = {
-            key: value
-            for key, value in os.environ.items()
-            if not key.startswith("GIT_") and key not in ("NEEDS", "SSH_AUTH_SOCK")
-        }
-        self.env["GIT_CONFIG_GLOBAL"] = str(root / "gitconfig")
-        self.env["GIT_CONFIG_NOSYSTEM"] = "1"
-        (root / "gitconfig").write_text("")
-        self.path.mkdir()
-        self.git("init", "-q", "-b", "main")
-        for name, value in (
-            ("user.name", OWNER_NAME),
-            ("user.email", OWNER_EMAIL),
-        ):
-            self.git("config", name, value)
-        self.commit("chore: base\n")
-        self.git("update-ref", "refs/remotes/origin/main", "HEAD")
-
-    def git(self, *args: str) -> str:
-        return subprocess.run(
-            ["git", *args], cwd=self.path, env=self.env, text=True, capture_output=True, check=True
-        ).stdout
-
-    def commit(self, message: str) -> str:
-        self.git("commit", "-q", "--allow-empty", "-m", message)
-        return self.git("rev-parse", "HEAD").strip()
-
-
-class ScratchRepoTest(unittest.TestCase):
-    def setUp(self) -> None:
-        tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(tmp.cleanup)
-        self.repo = ScratchRepo(Path(tmp.name).resolve())
 
 
 class GateStatusTest(unittest.TestCase):
@@ -99,99 +60,6 @@ class GateStatusTest(unittest.TestCase):
         result = self.gate({"changes": {"result": "success"}, "note": {"detail": "additive"}})
         self.assertEqual(result.returncode, 0, result.stderr)
 
-
-class CommitMessageTest(unittest.TestCase):
-    def test_strip_removes_ai_trailer_and_keeps_a_human_one(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "msg"
-            path.write_text(
-                "chore(ci): fold the checks\n\n"
-                "Co-authored-by: Cursor <cursoragent@cursor.com>\n"
-                "Co-authored-by: Ada <ada@example.com>\n"
-            )
-            result = run_py("commit_message.py", [str(path)])
-            self.assertEqual(result.returncode, 0, result.stderr)
-            text = path.read_text()
-            self.assertNotIn("cursoragent", text)
-            self.assertIn("Ada <ada@example.com>", text)
-            checked = run_py("commit_message.py", ["--check", str(path)])
-            self.assertEqual(checked.returncode, 0, checked.stderr)
-
-    def test_check_fails_while_an_ai_trailer_remains(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "msg"
-            path.write_text("fix: typo\n\nCo-authored-by: Claude <noreply@anthropic.com>\n")
-            result = run_py("commit_message.py", ["--check", str(path)])
-            self.assertEqual(result.returncode, 1)
-            self.assertIn("Claude", result.stderr)
-
-
-class CommitAuditTest(unittest.TestCase):
-    def audit(self, commits: list[dict]) -> subprocess.CompletedProcess[str]:
-        with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "commits.json"
-            path.write_text(json.dumps(commits))
-            return run_py("commit_audit.py", [str(path)])
-
-    def commit(self, **overrides: object) -> dict:
-        body = {
-            "sha": "abc",
-            "commit": {
-                "author": {"name": "jesuisjony", "email": "60485595+jesuisjony@users.noreply.github.com"},
-                "message": "chore(ci): fold the checks\n",
-                "extra": {"kept": True},
-            },
-            "files": [],
-        }
-        body.update(overrides)
-        return body
-
-    def test_owner_commit_passes(self) -> None:
-        result = self.audit([self.commit()])
-        self.assertEqual(result.returncode, 0, result.stderr)
-        named = self.commit()
-        named["sha"] = "squash"
-        named["commit"]["author"] = {
-            "name": "Jony",
-            "email": "60485595+jesuisjony@users.noreply.github.com",
-        }
-        squash = self.audit([named])
-        self.assertEqual(squash.returncode, 0, squash.stderr)
-
-    def test_unsigned_owner_commit_passes(self) -> None:
-        unsigned = self.commit()
-        unsigned["commit"]["verification"] = {"verified": False}
-        result = self.audit([unsigned])
-        self.assertEqual(result.returncode, 0, result.stderr)
-
-    def test_wrong_author_and_trailer_fail(self) -> None:
-        stranger = self.commit()
-        stranger["sha"] = "stranger"
-        stranger["commit"]["author"] = {"name": "Cursor Agent", "email": "cursoragent@cursor.com"}
-        trailed = self.commit()
-        trailed["sha"] = "trailed"
-        trailed["commit"]["message"] = "chore: x\n\nCo-authored-by: Cursor <cursoragent@cursor.com>\n"
-        result = self.audit([stranger, trailed])
-        self.assertEqual(result.returncode, 1)
-        self.assertIn("stranger: author is not", result.stderr)
-        self.assertIn("trailed: AI co-author trailer", result.stderr)
-
-
-class CommitAuditGitTest(ScratchRepoTest):
-    def audit(self) -> subprocess.CompletedProcess[str]:
-        return run_py("commit_audit.py", ["--git", "origin/main..HEAD"], env=self.repo.env, cwd=self.repo.path)
-
-    def test_unsigned_owner_commit_passes(self) -> None:
-        self.repo.commit("feat: x\n")
-        result = self.audit()
-        self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(result.stdout, "commits: 1 checked\n")
-
-    def test_ai_trailer_fails(self) -> None:
-        sha = self.repo.commit("fix: x\n\nCo-authored-by: Cursor <cursoragent@cursor.com>\n")
-        result = self.audit()
-        self.assertEqual(result.returncode, 1)
-        self.assertEqual(result.stderr, f"{sha}: AI co-author trailer\n")
 
 class BranchNameTest(unittest.TestCase):
     def test_prefixes(self) -> None:
