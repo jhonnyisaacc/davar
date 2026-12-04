@@ -27,7 +27,7 @@ Shaul, Bore, and Qahal are **not** separate products inside this UX. They are so
 | **davar** (this repo) | Only repo this work may change |
 | **shaul** | Read-only. Commentary concepts, `references`, `/api/v1/verse-notes/` |
 | **bore** | Read-only. Authoritative branch: `feat/biblical-calendar-core` |
-| **qahal** | Read-only. Authoritative UX: `/Users/jhonny/qahal/design/qahal.pen` and `feat/new-redesign` |
+| **qahal** | Read-only. Authoritative UX: `design/qahal.pen` in the qahal repo and `feat/new-redesign` |
 
 The original Qahal Pen file must stay byte-for-byte untouched. Assemblies screens in `davar.pen` are a **restyle** of that UX into Davar tokens, not a copy of Qahal’s purple/ink system.
 
@@ -228,7 +228,7 @@ Do not silently resolve these in implementation.
 3. Do not reintroduce Shaul / Bore / Qahal as separate brands.
 4. Prefer semantic tokens (`surface-primary`, `text-secondary`, `accent-primary`, `glass-nav`, …).
 5. Add an `OPEN QUESTION` annotation instead of inventing product policy.
-6. Never edit `/Users/jhonny/qahal/design/qahal.pen` from Davar work.
+6. Never edit qahal's `design/qahal.pen` from Davar work.
 7. Do not implement repository integrations in a UX-only change.
 8. Mobile nav stays **liquid glass** unless a later approved design replaces it.
 

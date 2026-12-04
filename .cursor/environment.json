@@ -1,3 +1,0 @@
-{
-  "install": "sh scripts/install-git-hooks.sh && bash .cursor/setup-ssh-signing.sh"
-}

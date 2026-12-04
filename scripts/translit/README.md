@@ -57,7 +57,7 @@ falls back to the unpointed DSS form.
 
 ## How to Run
 
-Run commands from the project root: `/Users/jhonny/davar`
+Run commands from the repository root.
 
 ### List available books
 
