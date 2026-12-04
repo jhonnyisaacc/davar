@@ -7,10 +7,9 @@ import time
 import os
 from pathlib import Path
 
-# Use the exact path from system reminder: /Users/jhonny/davar/.cursor/debug.log
-# Fallback to workspace root if .cursor not accessible  
-DEBUG_LOG_PATH = Path('/Users/jhonny/davar/.cursor/debug.log')
-FALLBACK_LOG_PATH = Path('/Users/jhonny/davar/debug.log')
+ROOT = Path(__file__).resolve().parents[2]
+DEBUG_LOG_PATH = ROOT / '.cursor' / 'debug.log'
+FALLBACK_LOG_PATH = ROOT / 'debug.log'
 
 def debug_log(location: str, message: str, data: dict = None, hypothesis_id: str = None, run_id: str = 'debug-unmatched'):
     """Write a debug log entry in NDJSON format"""

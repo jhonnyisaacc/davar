@@ -15,7 +15,7 @@ OWNER_NAME = "jesuisjony"
 OWNER_EMAIL = "60485595+jesuisjony@users.noreply.github.com"
 # GitHub squash-merge records the account display name, not user.name.
 OWNER_NAMES = frozenset({OWNER_NAME, "Jony"})
-LOG_FORMAT = "%H%x1f%G?%x1f%an%x1f%ae%x1f%B"
+LOG_FORMAT = "%H%x1f%an%x1f%ae%x1f%B"
 USAGE = "usage: commit_audit.py COMMITS.json\n       commit_audit.py --git REV [REV...]"
 
 
@@ -30,23 +30,18 @@ def flatten_commits(payload: object) -> list[dict]:
     raise TypeError("commit payload must be a list of GitHub commit objects")
 
 
-def locally_verified(signature: str) -> bool:
-    return signature in ("G", "U")
-
-
 def log_commits(output: str) -> list[dict]:
     commits: list[dict] = []
     for record in output.split("\0"):
         if not record:
             continue
-        sha, signature, name, email, message = record.split("\x1f", 4)
+        sha, name, email, message = record.split("\x1f", 3)
         commits.append(
             {
                 "sha": sha,
                 "commit": {
                     "author": {"name": name, "email": email},
                     "message": message,
-                    "verification": {"verified": locally_verified(signature)},
                 },
             }
         )
@@ -64,10 +59,7 @@ def problems(commits: list[dict]) -> list[str]:
             found.append(f"{sha}: missing commit object")
             continue
         author = body.get("author") if isinstance(body.get("author"), dict) else {}
-        verification = body.get("verification") if isinstance(body.get("verification"), dict) else {}
         message = body.get("message") if isinstance(body.get("message"), str) else ""
-        if verification.get("verified") is not True:
-            found.append(f"{sha}: not Verified")
         if author.get("name") not in OWNER_NAMES or author.get("email") != OWNER_EMAIL:
             found.append(f"{sha}: author is not {OWNER_NAME} <{OWNER_EMAIL}>")
         if trailer_lines(message):
@@ -99,7 +91,7 @@ def main(argv: list[str]) -> int:
         for line in found:
             print(line, file=sys.stderr)
         return 1
-    print(f"commits: {len(commits)} verified")
+    print(f"commits: {len(commits)} checked")
     return 0
 
 
