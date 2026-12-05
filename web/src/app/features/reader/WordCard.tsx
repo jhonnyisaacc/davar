@@ -587,16 +587,15 @@ export function WordCard({
 				)}
 			</div>
 
-			{/* Segmented control — rectangular segments (match gloss chip radius) */}
 			<div
-				className={`grid ${showQumranTab ? "grid-cols-3" : "grid-cols-2"} gap-1 border border-[var(--accent)] rounded-[4px] p-0.5`}
+				className="flex w-fit mx-auto gap-0.5 border border-[var(--accent)] rounded-full p-0.5"
 				style={{ overflow: "hidden" }}
 			>
 				{showQumranTab && (
 					<button
 						type="button"
 						onClick={() => setActiveTab("qumran")}
-						className="py-1.5 px-2 transition-all rounded-[4px]"
+						className="py-1 px-3 transition-all rounded-full"
 						style={{
 							fontFamily: "'Inter', sans-serif",
 							fontWeight: 700,
@@ -617,7 +616,7 @@ export function WordCard({
 				<button
 					type="button"
 					onClick={() => setActiveTab("masoretic")}
-					className="py-1.5 px-2 transition-all rounded-[4px]"
+					className="py-1 px-3 transition-all rounded-full"
 					style={{
 						fontFamily: "'Inter', sans-serif",
 						fontWeight: 700,
@@ -637,7 +636,7 @@ export function WordCard({
 				<button
 					type="button"
 					onClick={() => setActiveTab("instances")}
-					className="py-1.5 px-2 transition-all rounded-[4px]"
+					className="py-1 px-3 transition-all rounded-full"
 					style={{
 						fontFamily: "'Inter', sans-serif",
 						fontWeight: 700,
